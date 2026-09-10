@@ -332,21 +332,21 @@
            calendario de abajo, salían vacíos y estiraban la caja a lo alto.
            Esta línea dice a dónde ir, y cuando hay fechas muestra el rango. -->
       <a href="#calendario" style="display:flex;align-items:center;justify-content:center;gap:7px;min-height:32px;font-size:13px;font-weight:{{ fechasPeso }};color:{{ fechasColor }};text-align:center;line-height:1.3;letter-spacing:.01em">{{ fechasTxt }}</a>
-      <div id="personas" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px;scroll-margin-top:90px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:7px 8px 7px 12px">
-          <span style="font-size:10px;letter-spacing:1.4px;font-weight:800;text-transform:uppercase;color:rgba(255,255,255,.72)">Adultos</span>
-          <div style="display:flex;align-items:center;gap:4px">
+      <div id="personas" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:9px;scroll-margin-top:90px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 8px 8px;min-width:0">
+          <span style="font-size:11px;line-height:1;letter-spacing:1px;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.66)">Adultos</span>
+          <div style="display:flex;align-items:center;gap:8px">
             <button onClick="{{ gMinus }}" aria-label="Quitar un adulto" type="button" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#ffffff;font-size:17px;line-height:1;cursor:pointer;padding:0;touch-action:manipulation">−</button>
-            <span style="font-size:16px;font-weight:800;min-width:20px;text-align:center;white-space:nowrap">{{ guests }}</span>
+            <span style="font-size:18px;line-height:1;font-weight:800;min-width:24px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums">{{ guests }}</span>
             <button onClick="{{ gPlus }}" aria-label="Agregar un adulto" type="button" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#ffffff;font-size:17px;line-height:1;cursor:pointer;padding:0;touch-action:manipulation">+</button>
           </div>
         </div>
         
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:7px 8px 7px 12px">
-          <span style="font-size:10px;letter-spacing:1.4px;font-weight:800;text-transform:uppercase;color:rgba(255,255,255,.72)">Niños −12</span>
-          <div style="display:flex;align-items:center;gap:4px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 8px 8px;min-width:0">
+          <span style="font-size:11px;line-height:1;letter-spacing:1px;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.66)">Niños −12</span>
+          <div style="display:flex;align-items:center;gap:8px">
             <button onClick="{{ kMinus }}" aria-label="Quitar un niño" type="button" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#ffffff;font-size:17px;line-height:1;cursor:pointer;padding:0;touch-action:manipulation">−</button>
-            <span style="font-size:16px;font-weight:800;min-width:20px;text-align:center;white-space:nowrap">{{ kids }}</span>
+            <span style="font-size:18px;line-height:1;font-weight:800;min-width:24px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums">{{ kids }}</span>
             <button onClick="{{ kPlus }}" aria-label="Agregar un niño" type="button" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#ffffff;font-size:17px;line-height:1;cursor:pointer;padding:0;touch-action:manipulation">+</button>
           </div>
         </div>

@@ -89,9 +89,11 @@
       return d;
     });
   }
-  /* Se guarda la referencia ANTES de salir: si el cliente vuelve y el webhook
-     todavía no llegó, al menos puede decirle su número de reserva. */
-  function recordar(ref) { try { sessionStorage.setItem('va_ref', ref || ''); } catch (e) {} }
+  /* Se guarda la referencia ANTES de salir: si el cliente vuelve sin ella en la
+     URL, gracias.html la usa para preguntar al servidor. En localStorage y no
+     en sessionStorage: desde la app de Mercado Pago la vuelta suele abrir una
+     pestaña nueva, y sessionStorage es de una sola pestaña. */
+  function recordar(ref) { try { localStorage.setItem('va_ref', ref || ''); } catch (e) {} }
   // La página se está yendo: no hay nada que resolver.
   function nuncaResuelve() { return new Promise(function () {}); }
 

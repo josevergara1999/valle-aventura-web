@@ -90,6 +90,13 @@ a.bt{display:flex;align-items:center;justify-content:center;min-height:48px;padd
       d:'Mercado Pago todavía no confirma la transacción. En cuanto lo haga te avisamos por WhatsApp. La fecha queda apartada mientras tanto: no hace falta que pagues de nuevo.',
       bts:[['bt--wa','Escríbenos por WhatsApp',WA],['bt--fant','Volver al sitio','variante-b.html']]
     },
+    recibido: {
+      cls:'neutro',
+      icono:'<circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5l3 1.8"></path>',
+      t:'Recibimos tu pago',
+      d:'Tu pago está aprobado. Estamos terminando de registrar la reserva y te escribimos por WhatsApp para confirmarla. No vuelvas a pagar.',
+      bts:[['bt--wa','Escríbenos por WhatsApp',WA],['bt--fant','Volver al sitio','variante-b.html']]
+    },
     error: {
       cls:'mal',
       icono:'<path d="M12 7v7"></path><circle cx="12" cy="17.5" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="9"></circle>',
@@ -99,36 +106,77 @@ a.bt{display:flex;align-items:center;justify-content:center;min-height:48px;padd
     }
   };
 
-  var c = casos[estado] || casos.error;
-  var marca = document.getElementById('marca');
-  marca.className = 'marca ' + c.cls;
-  marca.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + c.icono + '</svg>';
-  document.getElementById('titulo').textContent = c.t;
-  document.getElementById('texto').textContent = c.d;
-  document.title = c.t + ' — Cabañas Valle Aventura';
+  function pintar(c){
+    var marca = document.getElementById('marca');
+    marca.className = 'marca ' + c.cls;
+    marca.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + c.icono + '</svg>';
+    document.getElementById('titulo').textContent = c.t;
+    document.getElementById('texto').textContent = c.d;
+    document.title = c.t + ' — Cabañas Valle Aventura';
+    document.getElementById('acciones').innerHTML = c.bts.map(function(b){
+      return '<a class="bt ' + b[0] + '" href="' + b[2] + '">' + b[1] + '</a>';
+    }).join('');
+  }
+
+  /* La URL de vuelta NO dice la verdad. Si el primer intento se rechaza y el
+     cliente paga después con otra tarjeta, o vuelve desde la app de Mercado
+     Pago sin los parámetros, caía en "rechazado" o "no pudimos confirmar" con
+     la plata ya descontada y la reserva confirmada. Varios clientes escribieron
+     asustados por eso. Ahora se le pregunta al servidor, y la URL solo se usa
+     si el servidor no contesta.
+     La ref sale de la URL, o de lo que Mercado Pago agrega (external_reference),
+     o de lo que guardó pagos.js antes de salir hacia la pasarela. */
+  if (!orden) orden = p.get('external_reference') || '';
+  if (!orden) { try { orden = localStorage.getItem('va_ref') || sessionStorage.getItem('va_ref') || ''; } catch (e) {} }
 
   if (orden) {
     document.getElementById('ordenN').textContent = orden;
     document.getElementById('orden').hidden = false;
   }
 
-  document.getElementById('acciones').innerHTML = c.bts.map(function(b){
-    return '<a class="bt ' + b[0] + '" href="' + b[2] + '">' + b[1] + '</a>';
-  }).join('');
+  if (!orden) { pintar(casos[estado] || casos.error); return; }
 
-  /* El cliente vuelve de pagar: aprovechamos que está aquí para pedirle al
-     servidor que le pregunte a Mercado Pago si esa reserva quedó pagada.
-     No es esta página la que confirma nada —solo pide que se revise—, y la
-     respuesta la da la API de Mercado Pago, no el navegador. Es una red de
-     seguridad: el 17-ago-2026 un pago real se acreditó y el webhook no llegó
-     nunca. Si el webhook sí llegó, esto no hace nada (es idempotente). */
-  if (orden && (estado === 'ok' || estado === 'pendiente')) {
+  /* Al servidor se le pide que le pregunte a Mercado Pago si esa reserva quedó
+     pagada (y la confirme si el webhook no llegó: el 17-ago-2026 un pago real
+     se acreditó y el webhook no llegó nunca). La respuesta la da la API de
+     Mercado Pago, no el navegador; es idempotente. Recién aprobado, Mercado
+     Pago puede tardar unos segundos en tenerlo en su búsqueda: por eso se
+     reintenta antes de dar nada por rechazado. */
+  var intentos = 0;
+  function revisar(){
+    intentos++;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var reloj = ctl ? setTimeout(function(){ ctl.abort(); }, 10000) : null;
     fetch('https://wxxlqszadprwizporhbg.supabase.co/functions/v1/mercadopago/conciliar', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ref: orden }),
-    }).catch(function(){ /* si falla, el barrido del servidor la agarra igual */ });
+      signal: ctl ? ctl.signal : undefined
+    })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (reloj) clearTimeout(reloj);
+        if (!d) return fallback();
+        if (d.reserva === 'confirmada') {
+          try { localStorage.removeItem('va_ref'); } catch (e) {}
+          return pintar(casos.ok);
+        }
+        // Pagó, pero la reserva no quedó (caducó y se vendió): se resuelve a mano.
+        if (d.pago === 'aprobado') return pintar(casos.recibido);
+        if (intentos < 4) return setTimeout(revisar, 3000);
+        if (d.pago === 'en_proceso') return pintar(casos.pendiente);
+        if (d.pago === 'rechazado' || estado === 'rechazado' || estado === 'anulado') return pintar(casos[estado === 'anulado' ? 'anulado' : 'rechazado']);
+        return pintar(casos.error);
+      })
+      .catch(function(){ if (reloj) clearTimeout(reloj); fallback(); });
   }
+  /* Sin respuesta del servidor se cae a lo que dice la URL, pero nunca a
+     "rechazado, no se cobró nada": eso no se puede asegurar sin preguntar. */
+  function fallback(){
+    if (intentos < 3) return setTimeout(revisar, 3000);
+    pintar(estado === 'ok' ? casos.ok : casos.error);
+  }
+  revisar();
 })();
 </script>
 </body>

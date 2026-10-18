@@ -337,15 +337,26 @@ Deno.serve(async (req) => {
       }
 
       const confirmadas: string[] = [];
+      /* Lo que vio Mercado Pago para la ref pedida, para que `gracias.html` no
+         tenga que fiarse de la URL de vuelta: un primer intento rechazado deja
+         al cliente en la pantalla de "rechazado" aunque después pague con otra
+         tarjeta. Clientes reales escribieron asustados por eso con la plata ya
+         descontada y la reserva confirmada. */
+      let pagoVisto = 'ninguno';
       for (const ref of refs) {
         const b = await fetch(
           `${MP}/v1/payments/search?external_reference=${encodeURIComponent(ref)}&sort=date_created&criteria=desc&limit=5`,
           { headers: { Authorization: `Bearer ${TOKEN}` } },
         );
-        if (!b.ok) continue;
+        if (!b.ok) { pagoVisto = 'desconocido'; continue; }
         const pagos = (await b.json())?.results ?? [];
         const pago = pagos.find((p: { status: string }) => p.status === 'approved');
-        if (!pago) continue;
+        if (!pago) {
+          if (pagos.some((p: { status: string }) => p.status === 'in_process' || p.status === 'pending')) pagoVisto = 'en_proceso';
+          else if (pagos.length) pagoVisto = 'rechazado';
+          continue;
+        }
+        pagoVisto = 'aprobado';
 
         try {
           // Idempotente: si el webhook llegó a tiempo, esto no hace nada.
@@ -364,7 +375,17 @@ Deno.serve(async (req) => {
       }
       /* Con `ref` se devuelve cuál se confirmó —quien pregunta ya la conocía—;
          en el barrido solo el número, para no repartir ids de reservas. */
-      return json({ revisadas: refs.length, confirmadas: unaRef ? confirmadas : confirmadas.length });
+      if (!unaRef) return json({ revisadas: refs.length, confirmadas: confirmadas.length });
+
+      /* Y el estado de la reserva tal como quedó en la base, que es lo que la
+         página le enseña al cliente. Solo el estado: el id ya lo traía él. */
+      let reserva = 'desconocido';
+      const e = await fetch(
+        `${SB_URL}/rest/v1/bloqueos?select=estado&id=eq.${encodeURIComponent(unaRef)}`,
+        { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } },
+      ).catch(() => null);
+      if (e?.ok) reserva = (await e.json())?.[0]?.estado ?? 'no_existe';
+      return json({ revisadas: refs.length, confirmadas, reserva, pago: pagoVisto });
     } catch (e) {
       return json({ error: String((e as Error).message ?? e) }, 500);
     }

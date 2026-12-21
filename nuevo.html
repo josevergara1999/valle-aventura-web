@@ -324,6 +324,24 @@
   footer .ftel{display:inline-block;margin-top:14px;font:800 14px 'Manrope',sans-serif;color:#1c8aa0;letter-spacing:.02em}
   footer .flegal{margin:22px auto 0;padding-top:16px;border-top:1px solid rgba(25,40,34,.12);max-width:520px;font-size:11px;color:rgba(25,40,34,.5)}
 
+  .codbox{margin-top:18px;padding:16px;border-radius:16px;background:#12202c;color:#fff}.codbox section{margin:0!important}
+  .rmod{position:fixed;inset:0;z-index:300;background:rgba(14,22,18,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+  .rmod .rc{position:relative;width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 22px 22px;box-shadow:0 40px 90px rgba(0,0,0,.45);font-family:'Manrope',sans-serif;color:var(--tinta)}
+  .rmod h3{margin:0 0 4px;font:800 22px 'Raleway',sans-serif}
+  .rmod .rsub{margin:0 0 16px;font-size:13px;color:var(--suave)}
+  .rmod .rx{position:absolute;top:12px;right:14px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--suave)}
+  .rmod .rs{margin:0 0 16px;padding:4px 14px;border-radius:14px;background:#f3f1ea}
+  .rmod .rs div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:13.5px;border-bottom:1px solid rgba(31,42,36,.08)}
+  .rmod .rs div:last-child{border:0}.rmod .rs b{font-weight:800;text-align:right}
+  .rmod .rs .hoy{font-size:15px}.rmod .rs .hoy b{color:#1c8aa0}
+  .rmod label{display:block;margin:0 0 10px;font:800 10.5px 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+  .rmod input{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:13px 14px;border:1px solid rgba(31,42,36,.18);border-radius:12px;background:#fbfaf6;font:600 16px 'Manrope',sans-serif;color:var(--tinta);text-transform:none;letter-spacing:0}
+  .rmod .rerr{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fde8e4;color:#8a2a1c;font-size:13px;line-height:1.45}
+  .rmod .rpay{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 18px;border:1px solid #e8eaef;border-radius:99px;background:#fff;color:#0a0080;font:800 14px 'Manrope',sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .rmod .rpay img{height:26px}.rmod .rpay[disabled]{opacity:.6;cursor:wait}
+  .rmod .rwa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:13px 18px;border-radius:99px;background:#25d366;color:#0b2b16;font:800 13px 'Manrope',sans-serif;text-decoration:none;letter-spacing:.04em;text-transform:uppercase}
+  .rmod .rwa.suave{background:transparent;border:1px solid rgba(31,42,36,.22);color:var(--tinta)}
+  .rmod .rpie{margin:12px 0 0;font-size:11px;line-height:1.5;color:var(--suave);text-align:center}
   .wafl{display:none}.mvbtn{display:none}
   @media (max-width:900px){
     .wafl{display:flex;position:fixed;right:16px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
@@ -393,9 +411,9 @@
   </section>
 
   <div class="cards" id="espacios">
-    <a class="card" href="index.html#cabanas" style="background-image:url('uploads/img-5639-jpg-1-2.webp')"><div><h3>Piscina</h3><span>01</span></div></a>
-    <a class="card" href="index.html" style="background-image:url('images/recinto/tinaja-1.jpg')"><div><h3>Tinaja</h3><span>02</span></div></a>
-    <a class="card" href="index.html" style="background-image:url('images/recinto/ninos-1.jpg')"><div><h3>Zona<br>de niños</h3><span>03</span></div></a>
+    <a class="card" href="#galeria" style="background-image:url('uploads/img-5639-jpg-1-2.webp')"><div><h3>Piscina</h3><span>01</span></div></a>
+    <a class="card" href="#galeria" style="background-image:url('images/recinto/tinaja-1.jpg')"><div><h3>Tinaja</h3><span>02</span></div></a>
+    <a class="card" href="#galeria" style="background-image:url('images/recinto/ninos-1.jpg')"><div><h3>Zona<br>de niños</h3><span>03</span></div></a>
     <div class="exp">
       <h4>La experiencia Valle Aventura</h4>
       <p>Cabañas pensadas para bajar el ritmo: estufa a pellet, tinaja caliente, WiFi Starlink y piscina entre el bosque nativo.</p>
@@ -408,7 +426,7 @@
       <div class="frase">
         <h2>Un lugar para <em>bajar el ritmo</em> y recargarte.</h2>
         <p>Despierta entre árboles, desayuna con vista al valle y termina el día en la tinaja. Elige tus fechas y reserva en un par de pasos.</p>
-        <a class="btn ghost" href="index.html">Conocer más</a>
+        <a class="btn ghost" href="#galeria">Conocer más</a>
       </div>
       <div class="visual">
         <div class="foto"></div>
@@ -443,6 +461,7 @@
         <div style="padding-top:14px"><span style="font-size:11px;color:var(--suave);letter-spacing:.1em;text-transform:uppercase;font-weight:800">Total estimado</span><div class="total" id="rT">—</div></div>
         <a class="btn" id="rBtn" aria-disabled="true" style="pointer-events:none;opacity:.45">Reservar →</a>
         <div class="nota" id="rNota">Elige entrada y salida en el calendario.</div>
+        <div class="codbox"><div id="cot-ancla"></div></div>
       </div>
     </div>
   </section>
@@ -497,6 +516,9 @@
 </div>
 
 <script src="./datos.js?v=2"></script>
+<script src="./ruleta.js?v=4"></script>
+<script src="./cotizacion.js?v=11"></script>
+<script src="./pagos.js?v=2"></script>
 <script>
 (function(){
   'use strict';
@@ -592,6 +614,59 @@
     rb.href='https://wa.me/56982398527?text='+encodeURIComponent(msg); rb.target='_blank'; rb.rel='noopener';
     rb.style.pointerEvents='auto';rb.style.opacity='1';
   }
+
+  /* ---- reservar: datos del cliente, pago online o WhatsApp ---- */
+  function abrirReserva(){
+    if(!(ini&&fin))return;
+    var g=+sel.value, noches=Math.round((new Date(fin)-new Date(ini))/86400000);
+    var q=window.VA_DATOS&&VA_DATOS.cotizarLocal?VA_DATOS.cotizarLocal(ini,fin,g,0):null; if(q&&!q.ok)q=null;
+    var P=(window.VA_PAGOS&&VA_PAGOS.metodos&&VA_PAGOS.metodos.length)?VA_PAGOS.metodos[0]:null;
+    var online=!!(P&&q);
+    var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var m=document.createElement('div'); m.className='rmod'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    var filas='<div><span>Fechas</span><b>'+fmt(ini)+' → '+fmt(fin)+'</b></div><div><span>Noches</span><b>'+noches+'</b></div><div><span>Huéspedes</span><b>'+g+'</b></div>';
+    if(q){
+      filas+='<div><span>Total estadía</span><b>'+clp(q.total)+'</b></div>';
+      filas+='<div class="hoy"><span>'+(online?'Anticipo hoy (online)':'Anticipo para reservar (50%)')+'</span><b>'+clp(online?q.aPagar:q.anticipo)+'</b></div>';
+      filas+='<div><span>Saldo al llegar</span><b>'+clp(q.saldo)+'</b></div>';
+    } else filas+='<div><span>Total</span><b>A consultar</b></div>';
+    m.innerHTML='<div class="rc"><button class="rx" aria-label="Cerrar">&times;</button><h3>Confirma tu reserva</h3>'+
+      '<p class="rsub">'+(online?'Completa tus datos y paga el anticipo para tomar las fechas.':'Déjanos tus datos y cerramos la reserva por WhatsApp.')+'</p>'+
+      '<div class="rs">'+filas+'</div><div id="rErr"></div>'+
+      '<label>Nombre<input id="rNom" autocomplete="name" placeholder="Tu nombre"></label>'+
+      '<label>Email<input id="rMail" type="email" autocomplete="email" placeholder="tu@email.com"></label>'+
+      '<label>Teléfono<input id="rFono" type="tel" autocomplete="tel" placeholder="+56 9 ..."></label>'+
+      (online?'<button class="rpay" id="rPay"><img src="'+esc(P.logo)+'" alt="Mercado Pago"><span>Pagar '+clp(q.aPagar)+'</span></button>':'')+
+      '<a class="rwa'+(online?' suave':'')+'" id="rWa" target="_blank" rel="noopener">'+(online?'O reservar por WhatsApp':'Reservar por WhatsApp')+'</a>'+
+      '<p class="rpie">'+(online&&q.recargo>0?'El anticipo incluye la comisión del pago online. ':'')+'El saldo se paga al llegar · Cancelación gratuita hasta 7 días antes.</p></div>';
+    document.body.appendChild(m); document.body.style.overflow='hidden';
+    var $m=function(id){return m.querySelector('#'+id)};
+    function cerrar(){document.removeEventListener('keydown',tecla);m.remove();document.body.style.overflow=''}
+    function tecla(e){if(e.key==='Escape')cerrar()}
+    document.addEventListener('keydown',tecla);
+    m.addEventListener('click',function(e){if(e.target===m)cerrar()});
+    m.querySelector('.rx').onclick=cerrar;
+    function wa(){
+      var l=['Hola, quiero reservar en Valle Aventura.','','Fechas: '+fmt(ini)+' al '+fmt(fin)+' ('+noches+' noches)','Personas: '+g];
+      if(q){l.push('Total: '+clp(q.total));l.push('Abono para reservar (50%): '+clp(q.anticipo))}
+      if($m('rNom').value.trim())l.push('Nombre: '+$m('rNom').value.trim());
+      if($m('rFono').value.trim())l.push('Teléfono: '+$m('rFono').value.trim());
+      $m('rWa').href='https://wa.me/56982398527?text='+encodeURIComponent(l.join('\n'));
+    }
+    ['rNom','rMail','rFono'].forEach(function(id){$m(id).addEventListener('input',wa)}); wa();
+    function error(t){$m('rErr').innerHTML=t?'<p class="rerr" role="alert">'+esc(t)+'</p>':''}
+    if(online)$m('rPay').onclick=function(){
+      var n=$m('rNom').value.trim(), e=$m('rMail').value.trim(), f=$m('rFono').value.trim();
+      if(!n||!e||!f){error('Completa tu nombre, email y teléfono antes de pagar.');return}
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){error('Revisa el formato de tu email.');return}
+      error(''); var b=$m('rPay'); b.disabled=true; b.querySelector('span').textContent='Abriendo el pago…';
+      P.iniciar({monto:q.aPagar,nombre:n,email:e,fono:f,desde:ini,hasta:fin,adultos:g,ninos:0,personas:g}).catch(function(err){
+        b.disabled=false; b.querySelector('span').textContent='Pagar '+clp(q.aPagar);
+        error('No pudimos abrir el pago ('+err.message+'). Escríbenos por WhatsApp y lo cerramos por ahí.');
+      });
+    };
+  }
+  $('rBtn').addEventListener('click',function(e){ if(e.button===0&&!e.ctrlKey&&!e.metaKey){e.preventDefault();abrirReserva()} });
 
   /* selector de arriba: lleva las fechas al calendario */
   $('fBtn').addEventListener('click',function(){

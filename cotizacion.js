@@ -381,6 +381,9 @@
      que no vale con insertarlo una vez: hay que vigilar que siga puesto. Es la
      misma razon por la que `mejoras.js` trabaja por delegacion. */
   function anclaReservar() {
+    /* Diseño nuevo: un punto fijo marcado con id="cot-ancla". Si existe, es ahí. */
+    var fijo = document.getElementById('cot-ancla');
+    if (fijo) return fijo;
     /* El boton que cierra el cotizador NO se llama igual en las dos paginas:
        en el escritorio es "Reservar esta cabaña" y en el telefono "Buscar
        disponibilidad". Buscar solo uno dejaba el movil sin nada, que es por

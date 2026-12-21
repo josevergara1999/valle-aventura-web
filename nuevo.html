@@ -83,6 +83,15 @@
 
   /* ---------- reserva ---------- */
   .sec{padding:90px 26px 0}
+  .servicios{padding:70px 26px 10px}
+  .servicios h4{margin:0 0 26px;text-align:center;font:800 11.5px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+  .servicios ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;border-top:1px solid rgba(31,42,36,.14);border-bottom:1px solid rgba(31,42,36,.14)}
+  .servicios li{display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px 6px;text-align:center;font-weight:700;font-size:13px;color:var(--tinta);transition:transform .25s,color .25s}
+  .servicios li svg{width:34px;height:34px;color:var(--tq2);transition:transform .25s}
+  .servicios li:hover{color:var(--tq2)}
+  .servicios li:hover svg{transform:translateY(-4px) scale(1.08)}
+  @media (max-width:900px){.servicios ul{grid-template-columns:repeat(4,1fr)}}
+  @media (max-width:520px){.servicios ul{grid-template-columns:repeat(2,1fr)}}
   .reserva{display:grid;grid-template-columns:.8fr 1.5fr;gap:40px;align-items:center}
   .visual{position:relative;padding-left:110px}
   .visual .foto{height:430px;border-radius:24px;background:url('uploads/habitacion-mat.webp') center 55%/cover;box-shadow:0 24px 60px rgba(31,42,36,.18)}
@@ -232,6 +241,11 @@
         <div class="nota" id="rNota">Elige entrada y salida en el calendario.</div>
       </div>
     </div>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <h4>Todo lo que incluye tu estadía</h4>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg><span>WiFi Starlink</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 14V5.5a2 2 0 0 1 4 0"/><path d="M15 14V5.5a2 2 0 0 1 4 0"/><path d="M8 9h7"/></svg><span>Piscina</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 16.5V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span>Estacionamiento</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2v9"/><path d="M5 3v5M9 3v5"/><path d="M17 3c-2 1.5-3 4-3 7h3v11"/></svg><span>Cocina equipada</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M8 8c-1-1.3-1-2.6 0-3.9M12 8c-1-1.3-1-2.6 0-3.9M16 8c-1-1.3-1-2.6 0-3.9"/></svg><span>Tinaja</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8.5 19l-1.5 2.5M15.5 19l1.5 2.5"/><path d="M9 8c-.8-1-.8-2 0-3M12 8c-.8-1-.8-2 0-3M15 8c-.8-1-.8-2 0-3"/></svg><span>Parrilla</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 7 10h2.5L5.5 16H11v5h2v-5h5.5L14.5 10H17z"/></svg><span>Áreas verdes</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 9a3 3 0 0 1-6 0z"/><path d="M12 15v6M8.5 21h7"/><path d="M8.4 8h7.2"/></svg><span>Bebestibles</span></li></ul>
   </section>
 
   <footer><b>Valle Aventura</b>Callejón Los Pretiles 211 · Valle Las Trancas · Nevados de Chillán</footer>

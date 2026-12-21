@@ -31,6 +31,7 @@
 <script src="./cotizacion.js?v=10"></script>
 <script src="./pagos.js?v=2"></script>
 <script src="./support.js"></script>
+<script src="./actividades-data.js?v=1"></script>
 
 <!-- Datos estructurados. Es lo que permite a Google mostrar precio,
      ubicacion y servicios en el resultado, y lo que leen los asistentes de
@@ -117,7 +118,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;800&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#0b2326;color:#ffffff;}
+  body{margin:0;background:#07181a;color:#ffffff;}
   a{color:#f5f1e6;text-decoration:none;}
   a:hover{color:#f0c419;}
 
@@ -168,7 +169,7 @@
   }
 </style>
 </helmet>
-<div style="font-family:'Manrope',sans-serif;background:#0b2326 url('uploads/textura-b-movil.webp?v=1') center top / 100% auto repeat-y;max-width:430px;margin:0 auto;position:relative;padding:10px 10px 26px">
+<div style="font-family:'Manrope',sans-serif;background:#07181a;max-width:430px;margin:0 auto;position:relative;padding:10px 10px 26px">
 
   <!-- ════════════════════════════════════════════════════════════════════
        PORTADA · "el mapa es el suelo"
@@ -315,9 +316,8 @@
     <!-- El fondo llevaba un recorte con muesca (calClipM) calculado en píxeles
          para dejar pasar la caja flotante. Con la caja en el flujo la muesca
          ya no encaja con nada, así que el borde vuelve a ser redondo y normal. -->
-    <div style="position:absolute;inset:0;background:#0e2a2c;border-radius:20px">
-      <div style="position:absolute;inset:0;background:url('uploads/textura-b-movil.webp?v=1') center top / 100% auto repeat-y"></div>
-      <div style="position:absolute;inset:0;background:rgba(14,72,78,0.5);pointer-events:none"></div>
+    <div style="position:absolute;inset:0;background:#0a2022;border-radius:20px">
+      <div style="position:absolute;inset:0;background:transparent;pointer-events:none"></div>
     </div>
     <div style="position:relative;padding:0 16px 24px">
     <!-- Vive DENTRO de la sección de reserva, que es a la que pertenece.
@@ -677,6 +677,83 @@
     </div>
   </div>
 
+  <div data-screen-label="Actividades móvil" style="position:relative;margin-top:10px;border-radius:20px;overflow:hidden;background:#0e2a2c;box-shadow:0 24px 50px rgba(0,0,0,0.45);color:#ffffff;padding:20px 16px 22px">
+    <div style="display:flex;align-items:baseline;gap:10px">
+      <span style="font-family:'Raleway',sans-serif;font-size:22px;font-weight:300;color:rgba(255,255,255,0.7)">04</span>
+      <span style="font-size:10px;letter-spacing:2.5px;font-weight:800;text-transform:uppercase">Actividades</span>
+    </div>
+    <div style="font-family:'Raleway',sans-serif;font-size:24px;font-weight:800;margin-top:8px;text-wrap:balance">Dentro y fuera del recinto</div>
+    <div style="font-size:11px;line-height:1.65;color:rgba(255,255,255,0.75);margin-top:6px;text-wrap:pretty">Panoramas incluidos en tu estadía y las mejores aventuras del valle. Toca una carpeta para abrirla.</div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:20px">
+      <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7fd6e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 3 L21 11"></path><path d="M5 9.5 V21 H19 V9.5"></path></svg>Dentro del recinto</div>
+      <div style="font-size:9px;font-weight:800;color:#7fd6e2;letter-spacing:1px;text-transform:uppercase">Incluidas</div>
+    </div>
+    <div style="border-radius:0 0 14px 14px;overflow:hidden;margin-top:14px">
+      <sc-for list="{{ actsRec }}" as="a" hint-placeholder-count="5">
+        <div style="position:relative;z-index:{{ a.z }};margin-top:{{ a.mt }}">
+          <div onClick="{{ a.toggle }}" style="cursor:pointer">
+            <div style="display:inline-block;margin-left:{{ a.tabLeft }};max-width:{{ a.tabMax }};overflow:hidden;text-overflow:ellipsis;background:{{ a.color }};border-radius:9px 9px 0 0;padding:6px 14px 4px;font-size:9px;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:{{ a.txt }};white-space:nowrap;vertical-align:bottom">{{ a.tab }}</div>
+            <div style="background:{{ a.color }};border-radius:12px 12px 0 0;box-shadow:0 -10px 24px rgba(0,0,0,0.3);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div style="font-size:8.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:{{ a.sub }}">{{ a.meta }}</div>
+              <div style="font-size:11px;line-height:1;color:{{ a.sub }};transform:{{ a.rot }};transition:transform 0.35s ease">▾</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-rows:{{ a.rows }};transition:grid-template-rows 0.45s cubic-bezier(0.3,0.9,0.3,1);background:{{ a.color }};border-radius:{{ a.radB }}">
+            <div style="min-height:0;overflow:hidden;opacity:{{ a.bodyOp }};transition:opacity 0.3s ease 0.08s">
+            <div style="padding:2px 14px 16px">
+              <div style="height:200px;border-radius:10px;background:{{ a.bg }};box-shadow:0 10px 24px rgba(0,0,0,0.25)"></div>
+              <div style="font-size:10.5px;line-height:1.65;color:{{ a.txt }};margin-top:10px;text-wrap:pretty">{{ a.long }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
+                <sc-for list="{{ a.stats }}" as="st" hint-placeholder-count="2">
+                  <div style="border:1px solid {{ a.line }};border-radius:8px;padding:5px 9px">
+                    <div style="font-size:7px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:{{ a.sub }}">{{ st.label }}</div>
+                    <div style="font-size:10.5px;font-weight:800;margin-top:2px;color:{{ a.txt }}">{{ st.value }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="margin-top:9px;font-size:9px;font-weight:700;color:{{ a.sub }}">{{ a.cta }}</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:18px">
+      <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7fd6e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5 L9.5 7.5 L13.5 14 L16 10.5 L21 18.5 Z"></path></svg>Fuera del recinto</div>
+      <div style="font-size:9px;font-weight:800;color:#7fd6e2;letter-spacing:1px;text-transform:uppercase">Operadores locales</div>
+    </div>
+    <div style="border-radius:0 0 14px 14px;overflow:hidden;margin-top:14px">
+      <sc-for list="{{ actsExt }}" as="a" hint-placeholder-count="6">
+        <div style="position:relative;z-index:{{ a.z }};margin-top:{{ a.mt }}">
+          <div onClick="{{ a.toggle }}" style="cursor:pointer">
+            <div style="display:inline-block;margin-left:{{ a.tabLeft }};max-width:{{ a.tabMax }};overflow:hidden;text-overflow:ellipsis;background:{{ a.color }};border-radius:9px 9px 0 0;padding:6px 14px 4px;font-size:9px;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:{{ a.txt }};white-space:nowrap;vertical-align:bottom">{{ a.tab }}</div>
+            <div style="background:{{ a.color }};border-radius:12px 12px 0 0;box-shadow:0 -10px 24px rgba(0,0,0,0.3);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div style="font-size:8.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:{{ a.sub }}">{{ a.meta }}</div>
+              <div style="font-size:11px;line-height:1;color:{{ a.sub }};transform:{{ a.rot }};transition:transform 0.35s ease">▾</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-rows:{{ a.rows }};transition:grid-template-rows 0.45s cubic-bezier(0.3,0.9,0.3,1);background:{{ a.color }};border-radius:{{ a.radB }}">
+            <div style="min-height:0;overflow:hidden;opacity:{{ a.bodyOp }};transition:opacity 0.3s ease 0.08s">
+            <div style="padding:2px 14px 16px">
+              <div style="height:200px;border-radius:10px;background:{{ a.bg }};box-shadow:0 10px 24px rgba(0,0,0,0.25)"></div>
+              <div style="font-size:10.5px;line-height:1.65;color:{{ a.txt }};margin-top:10px;text-wrap:pretty">{{ a.long }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
+                <sc-for list="{{ a.stats }}" as="st" hint-placeholder-count="2">
+                  <div style="border:1px solid {{ a.line }};border-radius:8px;padding:5px 9px">
+                    <div style="font-size:7px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:{{ a.sub }}">{{ st.label }}</div>
+                    <div style="font-size:10.5px;font-weight:800;margin-top:2px;color:{{ a.txt }}">{{ st.value }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="margin-top:9px;font-size:9px;font-weight:700;color:{{ a.sub }}">{{ a.cta }}</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
   <div data-screen-label="Tu camino móvil" style="position:relative;margin-top:10px;border-radius:20px;overflow:hidden;background:#0d2416;box-shadow:0 24px 50px rgba(0,0,0,0.45)">
     <div style="position:absolute;inset:0;background:url('uploads/fondo-b.webp?v=4') center 48% / cover no-repeat;pointer-events:none"></div>
     <div style="position:absolute;inset:0;background:rgba(10,32,20,0.5);pointer-events:none"></div>
@@ -809,7 +886,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;yearSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:50,&quot;min&quot;:24,&quot;max&quot;:90,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;precioBase&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:180000,&quot;min&quot;:50000,&quot;max&quot;:500000,&quot;step&quot;:5000,&quot;unit&quot;:&quot;CLP&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Tarifas&quot;},&quot;extraPersona&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:5000,&quot;min&quot;:0,&quot;max&quot;:50000,&quot;step&quot;:1000,&quot;unit&quot;:&quot;CLP/noche&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Tarifas&quot;},&quot;minNoches&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2,&quot;min&quot;:1,&quot;max&quot;:7,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Tarifas&quot;}}">
 class Component extends DCLogic {
-  state = { gal: 0, calM: 0, calStart: null, calEnd: null, guests: 0, kids: 0, cabin: 8, searchIn: '', searchOut: '', searchError: '', searchMsg: '', calError: '', bkOpen: false, bkStep: 1, nombre: '', email: '', fono: '', paying: false, formError: '', viveOpen: -1, buscando: false, buscado: false, avisoPersonas: false };
+  state = { folderRec: 0, folderExt: -1, gal: 0, calM: 0, calStart: null, calEnd: null, guests: 0, kids: 0, cabin: 8, searchIn: '', searchOut: '', searchError: '', searchMsg: '', calError: '', bkOpen: false, bkStep: 1, nombre: '', email: '', fono: '', paying: false, formError: '', viveOpen: -1, buscando: false, buscado: false, avisoPersonas: false };
   /* Se calcula desde HOY, no se escribe a mano. La lista fija terminaba en
      diciembre de 2026 mientras la base ya aceptaba reservas a un año vista: si
      alguien quería marzo, el calendario simplemente no llegaba y no había
@@ -950,6 +1027,35 @@ class Component extends DCLogic {
   shiftDate(str, days) { const d = new Date(str + 'T00:00:00'); d.setDate(d.getDate() + days); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   rangeFree(inStr, nights) { return this.freeCabsRange(inStr, this.shiftDate(inStr, nights), this.fitCabs()).length > 0; }
   monthIdx(di) { const p = di.split('-').map(Number); return this.CAL_MONTHS.findIndex(a => a[0] === p[0] && a[1] === p[1] - 1); }
+  actVals() {
+    const A = window.VA_ACTS || { recinto: [], exterior: [] };
+    const PAL = {
+      folderRec: ['#14483a', '#175e4f', '#1f7f6a', '#34a58a', '#8fdcc4'],
+      folderExt: ['#1d3326', '#2b4a36', '#3f6b4c', '#7fa58a', '#cfe3c9']
+    };
+    const tabs = ['3%', '15%', '27%', '38%', '48%'];
+    const shortNames = { ski: 'Centro de Ski' };
+    const mk = (list, key) => list.map((a, i) => {
+      const open = this.state[key] === i;
+      const cs = PAL[key];
+      const ci = i % cs.length, light = ci >= 3;
+      return Object.assign({}, a, {
+        tab: shortNames[a.id] || a.nombre,
+        color: cs[ci],
+        txt: light ? '#10241a' : '#ffffff',
+        sub: light ? 'rgba(16,36,26,0.72)' : 'rgba(255,255,255,0.78)',
+        line: light ? 'rgba(16,36,26,0.3)' : 'rgba(255,255,255,0.3)',
+        tabLeft: tabs[i % tabs.length],
+        tabMax: 'calc(94% - ' + tabs[i % tabs.length] + ')',
+        z: i + 1, mt: i === 0 ? '0px' : '-8px',
+        radB: i === list.length - 1 ? '0 0 14px 14px' : '0',
+        rot: open ? 'rotate(180deg)' : 'rotate(0deg)',
+        rows: open ? '1fr' : '0fr', bodyOp: open ? 1 : 0,
+        toggle: () => this.setState({ [key]: open ? -1 : i })
+      });
+    });
+    return { actsRec: mk(A.recinto, 'folderRec'), actsExt: mk(A.exterior, 'folderExt') };
+  }
   doSearch() {
     const s = this.state, minN = this.minNoches(), today = this.todayStr();
     if (!s.searchIn || !s.searchOut) { this.setState({ searchError: 'Primero marca tu entrada y tu salida en el calendario de abajo.', searchMsg: '' }); return; }
@@ -1188,6 +1294,7 @@ class Component extends DCLogic {
     const bkTotal = q.total, bkHalf = q.half;
     const g = s.gal;
     return {
+      ...this.actVals(),
       yearSize,
       /* El precio de portada sale de la tarifa por defecto de la base. */
       precioDesde: this.fmt(window.VA_DATOS ? window.VA_DATOS.precioBase() : 180000),

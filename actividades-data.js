@@ -1,19 +1,75 @@
-/* Las actividades del valle, para la sección de carpetas del sitio.
- *
- * PENDIENTE: los textos y las fotos los tiene que dar José. El diseño de
- * Claude Design carga este archivo, pero no vino en el export.
- *
- * Se deja definido y vacío A PROPÓSITO: `actVals()` ya cae a este mismo
- * valor si no existe, así que el sitio funciona igual — pero sin el archivo
- * la consola escupe un 404 en cada visita, y un 404 permanente es ruido que
- * acaba tapando el error del día que sí importe.
- *
- * Formato esperado, por lo que hace `actVals()`:
- *   window.VA_ACTS = {
- *     recinto:  [{ nombre, texto, img }, ...],   // dentro del complejo
- *     exterior: [{ nombre, texto, img }, ...]    // en el valle
- *   };
- * Como mucho cinco de cada: la pestaña de cada carpeta está colocada a mano
- * en 3%, 15%, 27%, 38% y 48%.
- */
-window.VA_ACTS = { recinto: [], exterior: [] };
+/* ================= ACTIVIDADES =================
+   Editar aquí para agregar, quitar o corregir actividades.
+   bg: imagen o gradiente CSS usado en la tarjeta y el detalle. */
+window.VA_ACTS = {
+  recinto: [
+    { id: 'piscina', nombre: 'Piscina', meta: 'Incluido',
+      bg: "url('images/recinto/piscina-1.jpg') center/cover no-repeat",
+      desc: 'Rodeada de bosque nativo, con tumbonas y vista a los árboles.',
+      long: 'Piscina al aire libre rodeada de bosque nativo. Cuenta con área de descanso. Ideal para refrescarse después de un día de trekking.',
+      stats: [{ label: 'Horario', value: '10:00 – 22:00' }, { label: 'Costo', value: 'Incluido' }],
+      cta: 'Acceso incluido en tu estadía' },
+    { id: 'tinaja', nombre: 'Tinaja', meta: '$25.000 · 2 hrs',
+      bg: "url('images/recinto/tinaja-1.jpg') center/cover no-repeat",
+      desc: 'Tina de agua caliente en medio del bosque. Reserva con anticipación.',
+      long: 'Tina caliente al aire libre, calentada con bomba de calor. Capacidad 10 personas. Reservar con al menos 1 día de anticipación.',
+      stats: [{ label: 'Duración', value: '2 horas' }, { label: 'Costo', value: '$25.000' }, { label: 'Capacidad', value: '10 pers.' }],
+      cta: 'Reserva con tu host con 1 día de anticipación' },
+    { id: 'canopy', nombre: 'Canopy', meta: 'Incluido',
+      bg: "url('images/recinto/canopy-1.jpg') center/cover no-repeat",
+      desc: 'Tirolesa entre los árboles con vista al valle. Equipo incluido.',
+      long: 'Sistema de tirolesas entre los árboles. Equipo de seguridad certificado. Apto desde 8 años; menores de 12 SIEMPRE con la compañía de un adulto.',
+      stats: [{ label: 'Edad mínima', value: '8 años' }, { label: 'Costo', value: 'Incluido' }],
+      cta: 'Acceso incluido en tu estadía' },
+    { id: 'ninos', nombre: 'Zona Niños', meta: 'Incluido',
+      bg: "url('images/recinto/ninos-1.jpg') center/cover no-repeat",
+      desc: 'Área de juegos diseñada para los más pequeños del grupo.',
+      long: 'Zona segura con juegos infantiles, columpios y resbalín. Supervisión parental requerida. Acceso libre durante toda la estadía.',
+      stats: [{ label: 'Edad', value: '2 – 12 años' }, { label: 'Costo', value: 'Incluido' }],
+      cta: 'Acceso incluido en tu estadía' },
+    { id: 'buggy', nombre: 'Paseo en Buggy', meta: 'Próximamente',
+      bg: 'linear-gradient(135deg,#1c2b40,#2e4a35)',
+      desc: 'Recorre los senderos del valle en buggy, con guía y miradores.',
+      long: 'Aventura en buggy por los senderos del valle, con guía. Ruta de aprox. 1 hora con paradas en miradores. Apto desde 12 años.',
+      stats: [{ label: 'Duración', value: '1 hora' }, { label: 'Edad mínima', value: '12 años' }],
+      cta: 'Disponible próximamente' }
+  ],
+  exterior: [
+    { id: 'ski', nombre: 'Centro de Ski Nevados de Chillán', meta: 'Invierno',
+      bg: "url('images/act-ski.jpg') center/cover no-repeat",
+      desc: 'Ski y snowboard con pistas para todos los niveles, a 15 minutos.',
+      long: 'Uno de los centros invernales más importantes de Sudamérica, a solo 15 minutos de tu cabaña. Pistas para principiantes y expertos, modernas instalaciones y espectaculares vistas a los volcanes. Elegido Mejor Centro de Ski de Chile 2025.',
+      stats: [{ label: 'Temporada', value: 'Invierno' }, { label: 'Nivel', value: 'Todos' }, { label: 'Distancia', value: '15 min' }],
+      cta: 'Operador local · consulta con tu host' },
+    { id: 'bikepark', nombre: 'Bike Park', meta: 'Sin nieve',
+      bg: "url('images/act-bikepark.jpg') center/cover no-repeat",
+      desc: 'Pistas de descenso y saltos para bicicleta de montaña.',
+      long: 'Rutas especialmente acondicionadas para descensos, saltos y recorridos recreativos. Una experiencia perfecta para disfrutar la montaña sobre dos ruedas durante la temporada sin nieve.',
+      stats: [{ label: 'Temporada', value: 'Sin nieve' }, { label: 'Nivel', value: 'Todos' }],
+      cta: 'Operador local · consulta con tu host' },
+    { id: 'termas', nombre: 'Termas', meta: 'Todo el año',
+      bg: "url('images/act-termas.jpg') center/cover no-repeat",
+      desc: 'Piscinas termales naturales rodeadas de montaña.',
+      long: 'Un espacio ideal para relajarse después de un día de aventura. Las aguas termales del sector son reconocidas por su temperatura y entorno privilegiado, entre bosques y paisajes volcánicos.',
+      stats: [{ label: 'Temporada', value: 'Todo el año' }, { label: 'Tipo', value: 'Relajo' }],
+      cta: 'Operador local · consulta con tu host' },
+    { id: 'enduro', nombre: 'Senderos Enduro MTB', meta: 'Sin nieve',
+      bg: "url('images/act-enduro.jpg') center/cover no-repeat",
+      desc: 'Circuitos de descenso y enduro entre bosques y montañas.',
+      long: 'Valle Las Trancas es un destino de referencia para el mountain bike. Sus senderos combinan terreno técnico, desniveles naturales y recorridos inmersos en bosque nativo.',
+      stats: [{ label: 'Temporada', value: 'Sin nieve' }, { label: 'Nivel', value: 'Inter – Avanz.' }],
+      cta: 'Operador local · consulta con tu host' },
+    { id: 'raquetas', nombre: 'Raquetas de Nieve', meta: 'Invierno',
+      bg: "url('images/act-raquetas.jpg') center/cover no-repeat",
+      desc: 'Caminatas guiadas sobre nieve para toda la familia.',
+      long: 'Una de las mejores formas de descubrir la cordillera en invierno. Las rutas atraviesan bosques nevados y miradores de gran belleza natural, sin requerir experiencia previa.',
+      stats: [{ label: 'Temporada', value: 'Invierno' }, { label: 'Familiar', value: 'Sí' }],
+      cta: 'Operador local · consulta con tu host' },
+    { id: 'cabalgatas', nombre: 'Cabalgatas', meta: '1–3 hrs',
+      bg: "url('images/act-cabalgatas.jpg') center/cover no-repeat",
+      desc: 'Paseos a caballo por senderos cordilleranos.',
+      long: 'Una forma tradicional y tranquila de recorrer el valle: bosques nativos, esteros y paisajes al ritmo de los antiguos arrieros de la zona.',
+      stats: [{ label: 'Duración', value: '1 – 3 hrs' }, { label: 'Familiar', value: 'Sí' }],
+      cta: 'Operador local · consulta con tu host' }
+  ]
+};

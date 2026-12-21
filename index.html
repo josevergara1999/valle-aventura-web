@@ -27,6 +27,7 @@
 </script>
 
 <script src="./support.js"></script>
+<script src="./actividades-data.js?v=1"></script>
 <!-- Los medios de pago. Faltaba SOLO en esta pagina: el telefono lo
      cargaba y el escritorio no, asi que el dia que se active Webpay o
      Mercado Pago el boton de pagar habria aparecido en el movil y en el
@@ -127,9 +128,7 @@
   [id]{scroll-margin-top:12px;}
   /* Quien pide menos movimiento no quiere que la página se deslice sola. */
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
-  body{margin:0;background:#0b2326;}
-  body::before{content:'';position:fixed;inset:0;z-index:-1;background:url('uploads/textura-b.webp?v=3') center / cover no-repeat,#0b2326;}
-  body::after{content:'';position:fixed;inset:0;z-index:-1;background:rgba(14,72,78,0.42);pointer-events:none;}
+  body{margin:0;background:#07181a;}
   a{color:#f5f1e6;text-decoration:none;}
   a:hover{color:#f0c419;}
   @keyframes va-cal-inra{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
@@ -205,9 +204,8 @@ window.VA_OCUPACION = {
 
 <div data-screen-label="Reserva de fechas" id="reservas" style="font-family:'Manrope',sans-serif;background:transparent;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:8px 26px;position:relative;z-index:6">
   <div data-anim="up" style="position:relative;width:100%;max-width:1240px;margin-top:-34px;color:#ffffff;padding:86px 54px 46px;box-sizing:border-box;filter:drop-shadow(0 24px 40px rgba(0,0,0,0.5));clip-path:inset(-200px 0 0 0)">
-    <div style="position:absolute;inset:0;background:#0e2a2c;border-radius:14px;clip-path:{{ calClip }}">
-      <div style="position:absolute;inset:0;background:url('uploads/textura-b.webp?v=3') center / cover no-repeat"></div>
-      <div style="position: absolute; inset: 0; background: rgba(14,72,78,0.45); pointer-events: none; left: 0px; top: 0px"></div>
+    <div style="position:absolute;inset:0;background:#0a2022;border-radius:14px;clip-path:{{ calClip }}">
+      <div style="position: absolute; inset: 0; background: transparent; pointer-events: none; left: 0px; top: 0px"></div>
     </div>
   <div style="position: absolute; left: 50%; transform: translateX(-50%); top: 3px; width: {{ calTabW }}; height: 58px; box-sizing: border-box; display: flex; align-items: stretch; gap: 10px; background: rgba(255,255,255,0.32); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border: 1px solid rgba(255,255,255,0.45); border-radius: 12px 12px 10px 10px; padding: 8px 12px; box-shadow: 0 18px 50px rgba(0,0,0,0.3); z-index: 6">
         <label style="flex:0 1 150px;min-width:0;display:flex;flex-direction:column;gap:3px;padding:4px 10px;cursor:pointer">
@@ -524,8 +522,7 @@ window.VA_OCUPACION = {
 </div>
 
 <div data-screen-label="Un destino para todo el año" style="font-family:'Manrope',sans-serif;background:transparent;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 26px 8px">
-  <div data-anim="up" style="position:relative;width:100%;max-width:1240px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,0.55);background:#0d2416;color:#ffffff;overflow:hidden">
-    <div style="position:absolute;inset:0;background:url('uploads/textura-b.webp?v=3') center center / 1600px 900px no-repeat"></div>
+  <div data-anim="up" style="position:relative;width:100%;max-width:1240px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,0.55);background:#0a2022;color:#ffffff;overflow:hidden">
     <div style="position:absolute;inset:0;background:rgba(8,30,18,0.4);pointer-events:none"></div>
     <div style="position:relative;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:0;align-items:center;padding:44px 54px">
       <div style="padding-right:40px">
@@ -599,6 +596,97 @@ window.VA_OCUPACION = {
   </div>
 </div>
 
+<div data-screen-label="Actividades" style="font-family:'Manrope',sans-serif;background:transparent;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 26px 8px;scroll-snap-align:start">
+  <div data-anim="up" style="position:relative;width:100%;max-width:1240px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,0.55);background:#0e2a2c;color:#ffffff;overflow:hidden;padding:40px 54px 48px;box-sizing:border-box">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <span style="font-family:'Raleway',sans-serif;font-size:30px;font-weight:300;color:rgba(255,255,255,0.65)">04</span>
+      <span style="font-size:12px;letter-spacing:3px;font-weight:800;text-transform:uppercase">Actividades</span>
+    </div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:10px">
+      <h2 style="font-family:'Raleway',sans-serif;font-size:29px;font-weight:800;line-height:1.08;margin:0;text-wrap:balance">Dentro y fuera del recinto</h2>
+      <div style="font-size:11.5px;line-height:1.6;color:rgba(255,255,255,0.75);max-width:470px;text-wrap:pretty">Panoramas incluidos en tu estadía y las mejores aventuras del valle, a minutos de tu cabaña. Abre las carpetas para ver cada actividad.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:26px">
+      <div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7fd6e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 3 L21 11"></path><path d="M5 9.5 V21 H19 V9.5"></path></svg>Dentro del recinto</div>
+          <div style="font-size:9.5px;font-weight:800;color:#7fd6e2;letter-spacing:1.5px;text-transform:uppercase">Incluidas en tu estadía</div>
+        </div>
+        <div style="border-radius:0 0 14px 14px;overflow:hidden;margin-top:16px">
+          <sc-for list="{{ actsRec }}" as="a" hint-placeholder-count="5">
+            <div style="position:relative;z-index:{{ a.z }};margin-top:{{ a.mt }}">
+              <div onClick="{{ a.toggle }}" style="cursor:pointer">
+                <div style="display:inline-block;margin-left:{{ a.tabLeft }};max-width:{{ a.tabMax }};overflow:hidden;text-overflow:ellipsis;background:{{ a.color }};border-radius:10px 10px 0 0;padding:7px 18px 5px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:{{ a.txt }};white-space:nowrap;vertical-align:bottom">{{ a.tab }}</div>
+                <div style="background:{{ a.color }};border-radius:14px 14px 0 0;box-shadow:0 -10px 24px rgba(0,0,0,0.3);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:{{ a.sub }}">{{ a.meta }}</div>
+                  <div style="font-size:11px;line-height:1;color:{{ a.sub }};transform:{{ a.rot }};transition:transform 0.35s ease">▾</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-rows:{{ a.rows }};transition:grid-template-rows 0.45s cubic-bezier(0.3,0.9,0.3,1);background:{{ a.color }};border-radius:{{ a.radB }}">
+                <div style="min-height:0;overflow:hidden;opacity:{{ a.bodyOp }};transition:opacity 0.3s ease 0.08s">
+                <div style="display:flex;gap:16px;padding:2px 18px 18px">
+                  <div style="flex:0 0 280px;height:190px;border-radius:10px;background:{{ a.bg }};box-shadow:0 10px 24px rgba(0,0,0,0.25)"></div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:11px;line-height:1.65;color:{{ a.txt }};text-wrap:pretty">{{ a.long }}</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+                      <sc-for list="{{ a.stats }}" as="st" hint-placeholder-count="2">
+                        <div style="border:1px solid {{ a.line }};border-radius:8px;padding:6px 10px">
+                          <div style="font-size:7.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;color:{{ a.sub }}">{{ st.label }}</div>
+                          <div style="font-size:11px;font-weight:800;margin-top:2px;color:{{ a.txt }}">{{ st.value }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="margin-top:10px;font-size:9.5px;font-weight:700;color:{{ a.sub }}">{{ a.cta }}</div>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8fd6a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5 L9.5 7.5 L13.5 14 L16 10.5 L21 18.5 Z"></path></svg>Fuera del recinto</div>
+          <div style="font-size:9.5px;font-weight:800;color:#8fd6a8;letter-spacing:1.5px;text-transform:uppercase">Operadores locales</div>
+        </div>
+        <div style="border-radius:0 0 14px 14px;overflow:hidden;margin-top:16px">
+          <sc-for list="{{ actsExt }}" as="a" hint-placeholder-count="6">
+            <div style="position:relative;z-index:{{ a.z }};margin-top:{{ a.mt }}">
+              <div onClick="{{ a.toggle }}" style="cursor:pointer">
+                <div style="display:inline-block;margin-left:{{ a.tabLeft }};max-width:{{ a.tabMax }};overflow:hidden;text-overflow:ellipsis;background:{{ a.color }};border-radius:10px 10px 0 0;padding:7px 18px 5px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:{{ a.txt }};white-space:nowrap;vertical-align:bottom">{{ a.tab }}</div>
+                <div style="background:{{ a.color }};border-radius:14px 14px 0 0;box-shadow:0 -10px 24px rgba(0,0,0,0.3);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:{{ a.sub }}">{{ a.meta }}</div>
+                  <div style="font-size:11px;line-height:1;color:{{ a.sub }};transform:{{ a.rot }};transition:transform 0.35s ease">▾</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-rows:{{ a.rows }};transition:grid-template-rows 0.45s cubic-bezier(0.3,0.9,0.3,1);background:{{ a.color }};border-radius:{{ a.radB }}">
+                <div style="min-height:0;overflow:hidden;opacity:{{ a.bodyOp }};transition:opacity 0.3s ease 0.08s">
+                <div style="display:flex;gap:16px;padding:2px 18px 18px">
+                  <div style="flex:0 0 280px;height:190px;border-radius:10px;background:{{ a.bg }};box-shadow:0 10px 24px rgba(0,0,0,0.25)"></div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:11px;line-height:1.65;color:{{ a.txt }};text-wrap:pretty">{{ a.long }}</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+                      <sc-for list="{{ a.stats }}" as="st" hint-placeholder-count="2">
+                        <div style="border:1px solid {{ a.line }};border-radius:8px;padding:6px 10px">
+                          <div style="font-size:7.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;color:{{ a.sub }}">{{ st.label }}</div>
+                          <div style="font-size:11px;font-weight:800;margin-top:2px;color:{{ a.txt }}">{{ st.value }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="margin-top:10px;font-size:9.5px;font-weight:700;color:{{ a.sub }}">{{ a.cta }}</div>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div data-screen-label="Tu camino" id="contacto" style="font-family:'Manrope',sans-serif;background:transparent;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 26px 8px">
   <div style="position:relative;width:100%;max-width:1240px;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.55);background:#0d2416;padding:44px 54px;box-sizing:border-box">
   <div style="position:absolute;inset:0;background:url('uploads/fondo-b.webp?v=4') center 48% / cover no-repeat;pointer-events:none"></div>
@@ -639,7 +727,7 @@ window.VA_OCUPACION = {
 
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:760},&quot;opacidadAventura&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:90,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;sombraValle&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:25,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;precioBase&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:180000,&quot;min&quot;:50000,&quot;max&quot;:500000,&quot;step&quot;:5000,&quot;unit&quot;:&quot;CLP&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Tarifas&quot;},&quot;extraPersona&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:5000,&quot;min&quot;:0,&quot;max&quot;:50000,&quot;step&quot;:1000,&quot;unit&quot;:&quot;CLP/noche&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Tarifas&quot;},&quot;minNoches&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2,&quot;min&quot;:1,&quot;max&quot;:7,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Tarifas&quot;}}">class Component extends DCLogic {
-  state = { gal: 0, prog: 0, cur: 0, navOpen: false, tourOn: false, calM: 0, calStart: null, calEnd: null, guests: 2, kids: 0, cabin: 8, searchIn: '', searchOut: '', searchError: '', searchMsg: '', calError: '', bkOpen: false, bkStep: 1, nombre: '', email: '', fono: '', paying: false, formError: '' };
+  state = { folderRec: 0, folderExt: -1, gal: 0, prog: 0, cur: 0, navOpen: false, tourOn: false, calM: 0, calStart: null, calEnd: null, guests: 2, kids: 0, cabin: 8, searchIn: '', searchOut: '', searchError: '', searchMsg: '', calError: '', bkOpen: false, bkStep: 1, nombre: '', email: '', fono: '', paying: false, formError: '' };
   /* Se calcula desde HOY, no se escribe a mano. La lista fija terminaba en
      diciembre de 2026 mientras la base ya aceptaba reservas a un año vista: si
      alguien quería marzo, el calendario simplemente no llegaba y no había
@@ -658,7 +746,8 @@ window.VA_OCUPACION = {
     { label: 'Reservas', sec: 1, path: 'M4 6 H20 V21 H4 Z M4 10 H20 M8 3.5 V7.5 M16 3.5 V7.5' },
     { label: 'Destino', sec: 4, path: 'M12 21 C8.2 16.5 6 13.2 6 10.5 A6 6 0 1 1 18 10.5 C18 13.2 15.8 16.5 12 21 Z M12 12.2 A1.8 1.8 0 1 0 12 8.6 A1.8 1.8 0 0 0 12 12.2' },
     { label: 'Montaña', sec: 5, path: 'M3 18.5 L9.5 7.5 L13.5 14 L16 10.5 L21 18.5 Z' },
-    { label: 'Tu camino', sec: 6, path: 'M4.5 19.5 C11 19.5 7.5 4.5 14.5 4.5 L19.5 4.5 M17.5 2.5 L19.5 4.5 L17.5 6.5' },
+    { label: 'Tu camino', sec: 7, path: 'M4.5 19.5 C11 19.5 7.5 4.5 14.5 4.5 L19.5 4.5 M17.5 2.5 L19.5 4.5 L17.5 6.5' },
+    { label: 'Actividades', sec: 6, path: 'M6 21 V4 M6 5 H17 L14.5 8.5 L17 12 H6' },
     { label: 'Cabañas', sec: 2, path: 'M3 19 V9 M3 15 H21 V19 M6.5 12 H10 V15 M3 9 C3 7.5 4 6.5 5.5 6.5 C7 6.5 8 7.5 8 9' }
   ];
   /* Misma fuente que el teléfono. Cuando esta página y movil.html leían cada
@@ -766,6 +855,35 @@ window.VA_OCUPACION = {
   shiftDate(str, days) { const d = new Date(str + 'T00:00:00'); d.setDate(d.getDate() + days); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   rangeFree(inStr, nights) { return this.freeCabsRange(inStr, this.shiftDate(inStr, nights), this.fitCabs()).length > 0; }
   monthIdx(di) { const p = di.split('-').map(Number); return this.CAL_MONTHS.findIndex(a => a[0] === p[0] && a[1] === p[1] - 1); }
+  actVals() {
+    const A = window.VA_ACTS || { recinto: [], exterior: [] };
+    const PAL = {
+      folderRec: ['#123d52', '#17606e', '#1f8296', '#3fa9bd', '#7fd6e2'],
+      folderExt: ['#1d3326', '#2b4a36', '#3f6b4c', '#7fa58a', '#cfe3c9']
+    };
+    const tabs = ['3%', '15%', '27%', '38%', '48%'];
+    const shortNames = { ski: 'Centro de Ski' };
+    const mk = (list, key) => list.map((a, i) => {
+      const open = this.state[key] === i;
+      const cs = PAL[key];
+      const ci = i % cs.length, light = ci >= 3;
+      return Object.assign({}, a, {
+        tab: shortNames[a.id] || a.nombre,
+        color: cs[ci],
+        txt: light ? '#10241a' : '#ffffff',
+        sub: light ? 'rgba(16,36,26,0.72)' : 'rgba(255,255,255,0.78)',
+        line: light ? 'rgba(16,36,26,0.3)' : 'rgba(255,255,255,0.3)',
+        tabLeft: tabs[i % tabs.length],
+        tabMax: 'calc(94% - ' + tabs[i % tabs.length] + ')',
+        z: i + 1, mt: i === 0 ? '0px' : '-8px',
+        radB: i === list.length - 1 ? '0 0 14px 14px' : '0',
+        rot: open ? 'rotate(180deg)' : 'rotate(0deg)',
+        rows: open ? '1fr' : '0fr', bodyOp: open ? 1 : 0,
+        toggle: () => this.setState({ [key]: open ? -1 : i })
+      });
+    });
+    return { actsRec: mk(A.recinto, 'folderRec'), actsExt: mk(A.exterior, 'folderExt') };
+  }
   doSearch() {
     const s = this.state, minN = this.minNoches(), today = this.todayStr();
     if (!s.searchIn || !s.searchOut) { this.setState({ searchError: 'Elige fecha de entrada y de salida.', searchMsg: '' }); return; }
@@ -1121,6 +1239,7 @@ window.VA_OCUPACION = {
     const g = this.state.gal;
     return {
       ...this.calVals(),
+      ...this.actVals(),
       opacidadAventura: (this.props.opacidadAventura ?? 90) / 100,
       sombraValle: (this.props.sombraValle ?? 25) / 100,
       progH: Math.round(this.state.prog * 200) + 'px',

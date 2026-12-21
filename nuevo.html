@@ -139,9 +139,17 @@
   .seasons{display:inline-flex;background:var(--gris);border-radius:99px;padding:4px}
   .seasons button{border:0;background:transparent;font:800 12px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:99px;cursor:pointer;color:var(--suave);transition:.25s}
   .seasons button.on{background:var(--papel);color:var(--tq2);box-shadow:0 4px 14px rgba(0,0,0,.08)}
-  .actwrap{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:stretch}
-  .mapa{position:relative;border-radius:var(--radio);overflow:hidden;background:#efe6cf;min-height:420px;box-shadow:0 20px 50px -30px rgba(20,30,25,.45)}
+  .actwrap{display:grid;grid-template-columns:1fr;gap:22px}
+  .mapa{position:relative;border-radius:var(--radio);overflow:hidden;background:#16241c;aspect-ratio:2159/960;box-shadow:0 20px 50px -30px rgba(20,30,25,.45)}
   .mapa>img{display:block;width:100%;height:100%;object-fit:cover}
+  .mapa::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,40,36,.18),rgba(8,40,36,.34));pointer-events:none}
+  .rutas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .rutas path{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1 7;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8}
+  .pin{z-index:2}
+  .pin.l{flex-direction:row-reverse}
+  .pin.tip span{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .2s}
+  .pin.tip:hover span,.pin.tip.sel span{opacity:1}
+  .pin.b{flex-direction:column;gap:6px}
   .pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;transition:opacity .35s,filter .35s}
   .pin i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tq-grad);color:#fff;font:800 12px/30px 'Manrope',sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 4px rgba(255,255,255,.75),0 6px 14px rgba(0,0,0,.3);transition:transform .25s}
   .pin span{background:#fff;color:var(--tinta);font:800 11px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:99px;box-shadow:0 6px 14px rgba(0,0,0,.2);white-space:nowrap}
@@ -152,13 +160,13 @@
   .pin.off:hover{opacity:.85}
   .pin.casa i{background:linear-gradient(135deg,#f5b94a,#e08a1e)}
   @keyframes pulso{0%{box-shadow:0 0 0 4px rgba(255,255,255,.75),0 0 0 4px rgba(60,192,211,.5)}70%{box-shadow:0 0 0 4px rgba(255,255,255,.75),0 0 0 16px rgba(60,192,211,0)}100%{box-shadow:0 0 0 4px rgba(255,255,255,.75),0 0 0 4px rgba(60,192,211,0)}}
-  .adet{background:var(--papel);border-radius:var(--radio);padding:14px;box-shadow:0 20px 50px -30px rgba(20,30,25,.35);display:flex;flex-direction:column}
-  .adet .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+  .adet{background:var(--papel);border-radius:var(--radio);padding:16px;box-shadow:0 20px 50px -30px rgba(20,30,25,.35);display:grid;grid-template-columns:minmax(240px,.85fr) 1.5fr;gap:6px 26px;align-items:start}
+  .adet .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px;grid-column:1/-1}
   .adet .tabs button{border:0;background:var(--gris);font:700 12px 'Manrope',sans-serif;padding:8px 13px;border-radius:99px;cursor:pointer;color:var(--tinta)}
   .adet .tabs button.on{background:var(--tq-grad);color:#fff}
-  .adet .ph2{height:210px;border-radius:16px;background-size:cover;background-position:center;position:relative}
+  .adet .ph2{height:240px;border-radius:16px;background-size:cover;background-position:center;position:relative}
   .adet .ph2 em{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);font:800 11px 'Manrope',sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:99px;color:var(--tq2)}
-  .adet .bd{padding:16px 8px 6px;animation:fadeUp .5s both}
+  .adet .bd{padding:10px 8px 6px 0;animation:fadeUp .5s both}
   .adet h3{font-size:24px;margin:0 0 8px}
   .adet p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--suave)}
   .adet .st{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -167,7 +175,7 @@
   .adet .st b{font:800 14px 'Manrope',sans-serif}
   .adet .cta{font-size:12.5px;font-weight:700;color:var(--tq2)}
   @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @media (max-width:900px){.destino .dh{grid-template-columns:1fr}.cnt{grid-template-columns:repeat(2,1fr)}.cnt div{padding:14px 18px;border-bottom:1px solid rgba(31,42,36,.14)}.actwrap{grid-template-columns:1fr}.mapa{min-height:320px}
+  @media (max-width:900px){.pin.tip.sel span{display:block}.adet{grid-template-columns:1fr}.mapa{aspect-ratio:auto;height:360px}.mapa>img{object-position:62% 50%}.destino .dh{grid-template-columns:1fr}.cnt{grid-template-columns:repeat(2,1fr)}.cnt div{padding:14px 18px;border-bottom:1px solid rgba(31,42,36,.14)}
     .yr12,.yrow{grid-template-columns:90px repeat(12,1fr)}.pin span{display:none}.pin.sel span{display:block}}
   .servicios{padding:30px 26px 10px}
   .servicios h4{margin:0 0 26px;text-align:center;font:800 11.5px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
@@ -359,7 +367,7 @@
       <div class="seasons" id="seasons"><button class="on" data-s="verano">Verano</button><button data-s="invierno">Invierno</button></div>
     </div>
     <div class="actwrap">
-      <div class="mapa" id="mapa"><img src="uploads/mapa-valle.webp" alt="Mapa ilustrado del valle" loading="lazy"></div>
+      <div class="mapa" id="mapa"><img src="uploads/mapa-real.webp" alt="Mapa satelital de Las Trancas y Nevados de Chillán" loading="lazy"><svg class="rutas" id="rutas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
       <aside class="adet" id="adet"></aside>
     </div>
   </section>
@@ -546,10 +554,13 @@
 (function(){
   var A=window.VA_ACTS||{recinto:[],exterior:[]};
   var by={}; A.exterior.forEach(function(a){by[a.id]=a});
-  var pins=[{id:'casa',x:31,y:50,l:'Tu cabaña',s:'ambas',n:'⌂'},
-    {id:'termas',x:39,y:22,l:'Termas',s:'ambas'},{id:'ski',x:82,y:24,l:'Centro de ski',s:'invierno'},
-    {id:'bikepark',x:85,y:41,l:'Bike Park',s:'verano'},{id:'enduro',x:80,y:72,l:'Enduro MTB',s:'verano'},
-    {id:'cabalgatas',x:14,y:80,l:'Cabalgatas',s:'ambas'},{id:'raquetas',x:11,y:20,l:'Raquetas',s:'invierno'}];
+  var pins=[{id:'casa',x:30.2,y:52.8,l:'Valle Aventura',s:'ambas',n:'⌂',d:'r'},
+    {id:'cabalgatas',x:42.2,y:79.4,l:'Cabalgatas',s:'ambas',d:'r'},
+    {id:'raquetas',x:70.4,y:23.4,l:'Raquetas',s:'invierno',d:'l'},
+    {id:'enduro',x:74.4,y:28.6,l:'Trekking · Enduro',s:'verano',d:'r'},
+    {id:'ski',t:1,x:90.9,y:50.6,l:'Centro de ski',s:'invierno',d:'l'},
+    {id:'termas',t:1,x:92.4,y:58.6,l:'Termas',s:'ambas',d:'b'},
+    {id:'bikepark',t:1,x:86.4,y:61.4,l:'Bike Park',s:'verano',d:'l'}];
   var mapa=document.getElementById('mapa'), det=document.getElementById('adet'), season='verano', cur='casa', tab=0;
   function url(bg){var m=/url\('([^']+)'\)/.exec(bg||''); return m?"url('"+m[1]+"') center/cover no-repeat":(bg||'#cfe3e6');}
   function card(a){
@@ -571,13 +582,15 @@
     });
   }
   pins.forEach(function(p,i){
-    var b=document.createElement('button'); b.className='pin'+(p.id==='casa'?' casa':''); b.setAttribute('data-id',p.id); b.setAttribute('data-s',p.s);
+    var b=document.createElement('button'); b.className='pin'+(p.id==='casa'?' casa':'')+(p.d==='l'?' l':p.d==='b'?' b':'')+(p.t?' tip':''); b.setAttribute('data-id',p.id); b.setAttribute('data-s',p.s);
     b.style.left=p.x+'%'; b.style.top=p.y+'%'; b.innerHTML='<i>'+(p.n||i)+'</i><span>'+p.l+'</span>';
     b.onclick=function(){cur=p.id;render()}; mapa.appendChild(b);
   });
   [].forEach.call(document.querySelectorAll('#seasons button'),function(b){
     b.onclick=function(){season=b.getAttribute('data-s');[].forEach.call(document.querySelectorAll('#seasons button'),function(x){x.classList.toggle('on',x===b)});dim()};
   });
+  var rs=document.getElementById('rutas');
+  if(rs){var c=pins[0]; rs.innerHTML=pins.slice(1).map(function(p){var mx=(c.x+p.x)/2, my=Math.min(c.y,p.y)-(Math.abs(p.x-c.x)>30?8:3); return '<path d="M'+c.x+' '+c.y+' Q'+mx+' '+my+' '+p.x+' '+p.y+'"/>'}).join('');}
   dim(); render();
   // contadores y linea del año
   function io(el,fn,th){ if(!('IntersectionObserver' in window)){fn();return} var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){fn();o.disconnect()}},{threshold:th||.35}); o.observe(el); }

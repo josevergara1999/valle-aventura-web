@@ -7,7 +7,7 @@
 <title>Valle Aventura · Cabañas en Valle Las Trancas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,600;0,800;1,300;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --crema:#f3eee2; --crema2:#ebe4d3; --papel:#fbf9f3; --tinta:#1f2a24; --suave:#5d675f;
@@ -16,18 +16,19 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;overflow-x:hidden;background:var(--crema);color:var(--tinta);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;overflow-x:hidden;padding:34px 34px 40px;background:#10231a url('uploads/cascada.webp') center/cover fixed no-repeat;color:var(--tinta);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;margin:0;letter-spacing:-.01em}
-  .wrap{max-width:1280px;margin:0 auto;padding:18px 18px 0}
+  h1,h2,h3{font-family:'Raleway',sans-serif;font-weight:800;margin:0;letter-spacing:-.02em}
+  .wrap{max-width:1300px;margin:0 auto;padding:18px 18px 0;background:var(--crema);border-radius:34px;position:relative;
+    box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 0 11px rgba(243,238,226,.26),0 0 0 12px rgba(255,255,255,.35),0 40px 90px rgba(0,0,0,.45)}
 
   /* ---------- HERO ---------- */
-  .heroimg{position:relative;border-radius:var(--radio);overflow:hidden;min-height:640px;color:#fff;
-    background:#1b2a22 url('uploads/img-7692-2.webp') center 40%/cover no-repeat;padding:26px 38px 150px;display:flex;flex-direction:column}
+  .heroimg{position:relative;z-index:1;isolation:isolate;border-radius:var(--radio);overflow:hidden;min-height:640px;color:#fff;
+    background:#1b2a22 url('uploads/cabana-invierno.webp') center 55%/cover no-repeat;padding:26px 38px 150px;display:flex;flex-direction:column}
   .heroimg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,15,.45) 0%,rgba(10,20,15,.05) 38%,rgba(10,20,15,.62) 100%),linear-gradient(90deg,rgba(10,20,15,.5),transparent 60%)}
   .heroimg>*{position:relative}
   nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
-  nav .logo{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:.04em}
+  nav .logo{display:flex;align-items:center;gap:10px;font-family:'Raleway',sans-serif;font-size:19px;font-weight:800;letter-spacing:.02em}
   nav .logo img{height:36px;width:auto}
   nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:12.5px;font-weight:600;letter-spacing:.03em}
   nav ul a{opacity:.92}nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
@@ -39,8 +40,8 @@
   .btn.sm{padding:11px 20px}
   .btn.ghost{background:transparent;color:var(--tinta);border:1.5px solid rgba(31,42,36,.4);box-shadow:none}
   .heroTxt{margin-top:auto;max-width:560px;padding-bottom:6px}
-  .heroTxt h1{font-size:clamp(46px,6.2vw,86px);line-height:.98;font-weight:500}
-  .heroTxt h1 em{font-style:italic;color:#bfeaf1}
+  .heroTxt h1{font-size:clamp(40px,5.2vw,74px);line-height:1.02;font-weight:800}
+  .heroTxt h1 em{font-style:italic;font-weight:300;color:#bfeaf1}
   .heroTxt p{font-size:14.5px;line-height:1.7;max-width:420px;margin:18px 0 26px;color:rgba(255,255,255,.9)}
   .chips{position:absolute!important;right:38px;bottom:150px;display:flex;gap:26px;font-size:12.5px;font-weight:600;letter-spacing:.03em;align-items:center}
   .chips span{display:flex;align-items:center;gap:8px}.chips i{display:block;width:34px;height:1px;background:rgba(255,255,255,.6)}
@@ -66,41 +67,43 @@
   #tourX:hover{background:rgba(20,30,25,.92)}
 
   /* ---------- tarjetas 01 02 03 ---------- */
-  .cards{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr) 1.05fr;gap:18px;margin:-118px 26px 0;align-items:end}
+  .cards{position:relative;z-index:5;display:grid;grid-template-columns:repeat(3,1fr) 1.05fr;gap:18px;margin:-118px 26px 0;align-items:end}
   .card{position:relative;height:210px;border-radius:20px;overflow:hidden;border:4px solid var(--crema);background:#222 center/cover;color:#fff;cursor:pointer;
     box-shadow:0 18px 40px rgba(31,42,36,.22);transition:transform .3s}
   .card:hover{transform:translateY(-6px)}
   .card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.72))}
   .card div{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end}
-  .card h3{font-size:25px;line-height:1.02;font-weight:500}
-  .card span{font-family:'Cormorant Garamond',serif;font-size:19px;opacity:.9}
+  .card h3{font-size:19px;line-height:1.12;font-weight:800}
+  .card span{font-family:'Raleway',sans-serif;font-size:16px;font-weight:300;opacity:.95}
   .exp{padding:0 6px 6px;align-self:start;margin-top:136px}
-  .exp h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;margin:0 0 8px}
+  .exp h4{font-family:'Raleway',sans-serif;font-size:17px;font-weight:800;margin:0 0 8px}
   .exp p{font-size:12.5px;line-height:1.65;color:var(--suave);margin:0 0 14px}
   .exp b{display:block;font-size:12px;font-weight:700}
 
   /* ---------- reserva ---------- */
   .sec{padding:90px 26px 0}
-  .reserva{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:56px;align-items:center}
+  .reserva{display:grid;grid-template-columns:.8fr 1.5fr;gap:40px;align-items:center}
+  .visual{position:relative;padding-left:110px}
+  .visual .foto{height:430px;border-radius:24px;background:url('uploads/img-2571-2.webp') center 60%/cover;box-shadow:0 24px 60px rgba(31,42,36,.18)}
+  .visual .plan{position:absolute;left:0;top:50%;transform:translateY(-50%);width:310px}
   .plan{background:var(--papel);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(31,42,36,.16)}
   .plan header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .plan header i{width:64px;height:64px;border-radius:14px;background:url('uploads/img-7692-2.webp') center/cover;flex:none}
-  .plan header h3{font-size:25px;line-height:1.05}
+  .plan header i{width:64px;height:64px;border-radius:14px;background:url('uploads/cabana-invierno.webp') center/cover;flex:none}
+  .plan header h3{font-size:20px;line-height:1.1}
   .plan label{display:block;background:var(--crema);border-radius:12px;padding:10px 14px;margin-bottom:9px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
   .plan label input,.plan label select{display:block;width:100%;margin-top:4px;border:0;background:transparent;font:700 14px 'Manrope',sans-serif;color:var(--tinta);outline:none;padding:0}
   .plan .btn{width:100%;margin-top:6px}
-  .frase h2{font-size:clamp(40px,4.6vw,64px);line-height:1.02}
-  .frase h2 em{font-style:italic;color:var(--tq2)}
+  .frase h2{font-size:clamp(32px,3.5vw,50px);line-height:1.08}
+  .frase h2 em{font-style:italic;font-weight:300;color:var(--tq2)}
   .frase p{font-size:15px;line-height:1.75;color:var(--suave);max-width:520px;margin:20px 0 26px}
-  .frase .foto{margin-top:30px;height:260px;border-radius:24px;background:url('uploads/img-2571-2.webp') center 60%/cover;box-shadow:0 24px 60px rgba(31,42,36,.18)}
 
   /* ---------- calendario ---------- */
   #calendario{padding-bottom:70px}
   .calbox{background:var(--papel);border-radius:28px;padding:34px;box-shadow:0 24px 60px rgba(31,42,36,.14);display:grid;grid-template-columns:1.25fr 1fr;gap:44px}
-  .calbox h2{font-size:42px;line-height:1.05}
+  .calbox h2{font-size:34px;line-height:1.08}
   .calbox .sub{font-size:13px;color:var(--suave);margin:8px 0 22px}
   .mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-  .mes strong{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;text-transform:capitalize}
+  .mes strong{font-family:'Raleway',sans-serif;font-size:22px;font-weight:800;text-transform:capitalize}
   .mes button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(31,42,36,.25);background:transparent;font-size:18px;cursor:pointer;color:var(--tinta)}
   .mes button:hover{border-color:var(--tq2);color:var(--tq2)}
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -114,17 +117,18 @@
   .leyenda{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:11.5px;color:var(--suave)}
   .leyenda span{display:flex;align-items:center;gap:7px}.leyenda b{width:12px;height:12px;border-radius:4px;display:block}
   .resumen{background:var(--crema);border-radius:20px;padding:26px;align-self:start}
-  .resumen h3{font-size:28px;margin-bottom:14px}
+  .resumen h3{font-size:22px;margin-bottom:14px}
   .fila{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(31,42,36,.1);font-size:13.5px}
   .fila span{color:var(--suave)}.fila b{text-align:right}
-  .total{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--tq2)}
+  .total{font-family:'Raleway',sans-serif;font-size:32px;font-weight:800;color:var(--tq2)}
   .resumen .btn{width:100%;margin-top:18px}
   .nota{font-size:11px;color:var(--suave);line-height:1.6;margin-top:12px}
   footer{padding:36px 26px 40px;text-align:center;font-size:12px;color:var(--suave)}
-  footer b{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--tinta);display:block;margin-bottom:4px}
+  footer b{font-family:'Raleway',sans-serif;font-size:18px;font-weight:800;color:var(--tinta);display:block;margin-bottom:4px}
 
   /* ---------- teléfono ---------- */
   @media (max-width:900px){
+    body{padding:12px 10px 18px}.wrap{border-radius:26px;padding:10px 10px 0;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 0 6px rgba(243,238,226,.26),0 24px 60px rgba(0,0,0,.4)}
     .heroimg{min-height:640px;padding:20px 20px 120px}
     nav ul{display:none}
     .chips{display:none!important}
@@ -136,8 +140,9 @@
     .card div{left:10px;right:10px;bottom:10px}
     .exp{grid-column:1/-1;padding:6px 6px 0;margin-top:6px}
     .sec{padding:56px 14px 0}
-    .reserva{grid-template-columns:1fr;gap:30px}
-    .frase{order:-1}
+    .reserva{grid-template-columns:1fr;gap:26px}
+    .visual{padding-left:0}.visual .foto{height:260px}
+    .visual .plan{position:relative;transform:none;width:auto;margin:-50px 12px 0}
     .calbox{grid-template-columns:1fr;padding:22px;gap:26px}
   }
 </style>
@@ -187,18 +192,20 @@
 
   <section class="sec" id="reserva">
     <div class="reserva">
-      <div class="plan">
-        <header><i></i><h3>Planifica<br>tu escape</h3></header>
-        <label>Llegada<input type="date" id="fIn"></label>
-        <label>Salida<input type="date" id="fOut"></label>
-        <label>Huéspedes<select id="fG"></select></label>
-        <button class="btn" id="fBtn">Ver disponibilidad</button>
-      </div>
       <div class="frase">
         <h2>Un lugar para <em>bajar el ritmo</em> y recargarte.</h2>
         <p>Despierta entre árboles, desayuna con vista al valle y termina el día en la tinaja. Elige tus fechas y reserva en un par de pasos.</p>
         <a class="btn ghost" href="index.html">Conocer más</a>
+      </div>
+      <div class="visual">
         <div class="foto"></div>
+        <div class="plan">
+          <header><i></i><h3>Planifica<br>tu escape</h3></header>
+          <label>Llegada<input type="date" id="fIn"></label>
+          <label>Salida<input type="date" id="fOut"></label>
+          <label>Huéspedes<select id="fG"></select></label>
+          <button class="btn" id="fBtn">Ver disponibilidad</button>
+        </div>
       </div>
     </div>
   </section>

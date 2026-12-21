@@ -95,7 +95,7 @@
     --radio:22px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:hidden}
   body{margin:0;overflow-x:hidden;padding:34px 34px 40px;background:#10231a;color:var(--tinta);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   h1,h2,h3{font-family:'Raleway',sans-serif;font-weight:800;margin:0;letter-spacing:-.02em}
@@ -298,7 +298,7 @@
   .mes strong{font-family:'Raleway',sans-serif;font-size:22px;font-weight:800;text-transform:capitalize}
   .mes button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(31,42,36,.25);background:transparent;font-size:18px;cursor:pointer;color:var(--tinta)}
   .mes button:hover{border-color:var(--tq2);color:var(--tq2)}
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calbox>*{min-width:0}
   .dow{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--tq2);padding-bottom:6px}
   .d{aspect-ratio:1/.82;border:0;border-radius:12px;background:var(--gris);font:700 13.5px 'Manrope',sans-serif;color:var(--tinta);cursor:pointer;transition:background .15s,color .15s}
   .d:hover:not(:disabled){background:#cdeef3}
@@ -357,8 +357,8 @@
   }
   /* ---------- teléfono ---------- */
   @media (max-width:900px){
-    body{padding:12px 10px 18px}.wrap{border-radius:26px;padding:10px 10px 0;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 0 6px rgba(255,255,255,.3),0 24px 60px rgba(0,0,0,.4)}
-    .heroimg{min-height:640px;padding:20px 20px 120px}
+    body{padding:0}.wrap{border-radius:0;padding:0;box-shadow:none}
+    .heroimg{min-height:640px;padding:20px 20px 120px;border-radius:0 0 28px 28px}
     nav ul{display:none}
     .chips{display:none!important}
     .play{right:18px;top:96px;bottom:auto;width:92px;height:92px}

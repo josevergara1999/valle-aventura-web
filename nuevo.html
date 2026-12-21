@@ -89,7 +89,7 @@
   .gal3d h2 em{font-style:italic;font-weight:300;color:var(--tq2)}
   .g3{display:flex;justify-content:center;align-items:center;gap:6px;height:520px;box-sizing:border-box;perspective:1500px;perspective-origin:50% 45%;overflow:hidden;padding:20px 0 60px}
   .sl{position:relative;margin:0;flex:0 0 auto;width:52px;height:var(--h,100%);border-radius:14px;overflow:hidden;cursor:pointer;
-    transform:rotateY(var(--r,0deg));transform-style:preserve-3d;box-shadow:0 18px 34px -12px rgba(20,30,25,.45);
+    transform:rotateY(var(--r,0deg));transform-style:preserve-3d;will-change:transform,width,height;backface-visibility:hidden;box-shadow:0 18px 34px -12px rgba(20,30,25,.45);
     transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
   .sl img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
   .sl figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 16px;text-align:left;color:#fff;font:700 14px 'Manrope',sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.62));opacity:0;transition:opacity .3s .15s}
@@ -395,11 +395,21 @@
       el.classList.toggle('on',i===act);
     });
   }
-  sl.forEach(function(el,i){
-    el.addEventListener('mouseenter',function(){act=i;lay()});
-    el.addEventListener('click',function(){act=(act===i?-1:i);lay()});
+  var lock=0;
+  function hit(x){
+    for(var i=0;i<n;i++){var r=sl[i].getBoundingClientRect(); if(x>=r.left&&x<=r.right) return i;}
+    return -1;
+  }
+  g.addEventListener('mousemove',function(e){
+    var now=Date.now(); if(now<lock) return;
+    if(act>=0){var r=sl[act].getBoundingClientRect(); if(e.clientX>=r.left-2&&e.clientX<=r.right+2) return;}
+    var i=hit(e.clientX); if(i<0||i===act) return;
+    act=i; lock=now+420; lay();
   });
-  g.addEventListener('mouseleave',function(){act=-1;lay()});
+  sl.forEach(function(el,i){
+    el.addEventListener('click',function(){act=(act===i?-1:i);lock=Date.now()+420;lay()});
+  });
+  g.addEventListener('mouseleave',function(){act=-1;lock=0;lay()});
   lay();
 })();
 </script>

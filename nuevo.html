@@ -87,16 +87,24 @@
   .gal3d h4{margin:0 0 6px;font:800 11.5px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
   .gal3d h2{font-size:clamp(28px,3.4vw,44px);margin:0 0 30px}
   .gal3d h2 em{font-style:italic;font-weight:300;color:var(--tq2)}
-  .g3{display:flex;justify-content:center;align-items:center;gap:6px;height:520px;box-sizing:border-box;perspective:1500px;perspective-origin:50% 45%;overflow:hidden;padding:20px 0 60px}
-  .sl{position:relative;margin:0;flex:0 0 auto;width:52px;height:var(--h,100%);border-radius:14px;overflow:hidden;cursor:pointer;
+  .g3{display:flex;justify-content:center;align-items:center;gap:6px;height:620px;box-sizing:border-box;perspective:1500px;perspective-origin:50% 45%;overflow:hidden;padding:20px 0 170px}
+  .sl{position:relative;margin:0;flex:0 0 auto;width:52px;height:var(--h,100%);border-radius:14px;cursor:pointer;
     transform:rotateY(var(--r,0deg));transform-style:preserve-3d;will-change:transform,width,height;backface-visibility:hidden;box-shadow:0 18px 34px -12px rgba(20,30,25,.45);
     transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+  .sl .ph{position:relative;z-index:1;width:100%;height:100%;border-radius:inherit;overflow:hidden}
+  .sl .vt{position:absolute;left:50%;top:100%;z-index:0;writing-mode:vertical-rl;white-space:nowrap;
+    font:800 19px 'Raleway',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--tq2);
+    transform:translate3d(-50%,-100%,-2px);opacity:0;filter:blur(2.2px);padding-top:10px;
+    -webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent);
+    transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .9s;pointer-events:none}
+  .sl.say .vt{transform:translate3d(-50%,0,-2px);opacity:1;filter:blur(1.2px)}
+  .g3.hov .vt{opacity:0 !important}
   .sl img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
   .sl figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 16px;text-align:left;color:#fff;font:700 14px 'Manrope',sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.62));opacity:0;transition:opacity .3s .15s}
   .sl.on{width:min(340px,38vw);height:100%;--r:0deg !important;z-index:2;box-shadow:0 30px 50px -18px rgba(20,30,25,.6)}
   .sl.on figcaption{opacity:1}
-  @media (max-width:900px){.g3{height:400px}.sl{width:34px}.sl.on{width:min(280px,46vw)}}
-  @media (max-width:520px){.g3{height:340px;gap:4px}.sl{width:22px;border-radius:9px}.sl.on{width:190px}.sl:nth-child(n+8){display:none}}
+  @media (max-width:900px){.g3{height:520px}.sl{width:34px}.sl.on{width:min(280px,46vw)}}
+  @media (max-width:520px){.g3{height:450px;gap:4px;padding-bottom:140px}.sl{width:22px;border-radius:9px}.sl .vt{font-size:11px}.sl.on{width:190px}.sl:nth-child(n+8){display:none}}
   .servicios{padding:30px 26px 10px}
   .servicios h4{margin:0 0 26px;text-align:center;font:800 11.5px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
   .servicios ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;border-top:1px solid rgba(31,42,36,.14);border-bottom:1px solid rgba(31,42,36,.14)}
@@ -265,7 +273,7 @@
   <section class="gal3d" id="galeria">
     <h4>Conoce la cabaña</h4>
     <h2>Cada rincón, <em>a tu medida</em></h2>
-    <div class="g3" id="g3"><figure class="sl" data-t="Cocina"><img src="uploads/img-2557-2.webp" alt="Cocina" loading="lazy"><figcaption>Cocina</figcaption></figure><figure class="sl" data-t="Dormitorio"><img src="uploads/img-2569-2.webp" alt="Dormitorio" loading="lazy"><figcaption>Dormitorio</figcaption></figure><figure class="sl" data-t="La cabaña"><img src="uploads/img-7692-2.webp" alt="La cabaña" loading="lazy"><figcaption>La cabaña</figcaption></figure><figure class="sl" data-t="Literas"><img src="uploads/img-2578-2.webp" alt="Literas" loading="lazy"><figcaption>Literas</figcaption></figure><figure class="sl" data-t="Living"><img src="uploads/img-2558-2.webp" alt="Living" loading="lazy"><figcaption>Living</figcaption></figure><figure class="sl" data-t="Matrimonial"><img src="uploads/habitacion-mat.webp" alt="Matrimonial" loading="lazy"><figcaption>Matrimonial</figcaption></figure><figure class="sl" data-t="Piscina"><img src="uploads/img-5639-jpg-1-2.webp" alt="Piscina" loading="lazy"><figcaption>Piscina</figcaption></figure><figure class="sl" data-t="Comedor"><img src="uploads/img-2590-2.webp" alt="Comedor" loading="lazy"><figcaption>Comedor</figcaption></figure><figure class="sl" data-t="Entre árboles"><img src="uploads/img-5798-2.webp" alt="Entre árboles" loading="lazy"><figcaption>Entre árboles</figcaption></figure><figure class="sl" data-t="Dormitorio principal"><img src="uploads/img-2571-2.webp" alt="Dormitorio principal" loading="lazy"><figcaption>Dormitorio principal</figcaption></figure><figure class="sl" data-t="Terraza"><img src="uploads/20221028121649-img-4941-2-1a78f0cf.webp" alt="Terraza" loading="lazy"><figcaption>Terraza</figcaption></figure><figure class="sl" data-t="Dormitorio de niños"><img src="uploads/img-2584-2.webp" alt="Dormitorio de niños" loading="lazy"><figcaption>Dormitorio de niños</figcaption></figure></div>
+    <div class="g3" id="g3"><figure class="sl" data-t="Cocina"><span class="vt">Cocina</span><div class="ph"><img src="uploads/img-2557-2.webp" alt="Cocina" loading="lazy"><figcaption>Cocina</figcaption></div></figure><figure class="sl" data-t="Dormitorio"><span class="vt">Dormitorio</span><div class="ph"><img src="uploads/img-2569-2.webp" alt="Dormitorio" loading="lazy"><figcaption>Dormitorio</figcaption></div></figure><figure class="sl" data-t="La cabaña"><span class="vt">La cabaña</span><div class="ph"><img src="uploads/img-7692-2.webp" alt="La cabaña" loading="lazy"><figcaption>La cabaña</figcaption></div></figure><figure class="sl" data-t="Literas"><span class="vt">Literas</span><div class="ph"><img src="uploads/img-2578-2.webp" alt="Literas" loading="lazy"><figcaption>Literas</figcaption></div></figure><figure class="sl" data-t="Living"><span class="vt">Living</span><div class="ph"><img src="uploads/img-2558-2.webp" alt="Living" loading="lazy"><figcaption>Living</figcaption></div></figure><figure class="sl" data-t="Matrimonial"><span class="vt">Matrimonial</span><div class="ph"><img src="uploads/habitacion-mat.webp" alt="Matrimonial" loading="lazy"><figcaption>Matrimonial</figcaption></div></figure><figure class="sl" data-t="Piscina"><span class="vt">Piscina</span><div class="ph"><img src="uploads/img-5639-jpg-1-2.webp" alt="Piscina" loading="lazy"><figcaption>Piscina</figcaption></div></figure><figure class="sl" data-t="Comedor"><span class="vt">Comedor</span><div class="ph"><img src="uploads/img-2590-2.webp" alt="Comedor" loading="lazy"><figcaption>Comedor</figcaption></div></figure><figure class="sl" data-t="Entre árboles"><span class="vt">Entre árboles</span><div class="ph"><img src="uploads/img-5798-2.webp" alt="Entre árboles" loading="lazy"><figcaption>Entre árboles</figcaption></div></figure><figure class="sl" data-t="Principal"><span class="vt">Principal</span><div class="ph"><img src="uploads/img-2571-2.webp" alt="Principal" loading="lazy"><figcaption>Principal</figcaption></div></figure><figure class="sl" data-t="Terraza"><span class="vt">Terraza</span><div class="ph"><img src="uploads/20221028121649-img-4941-2-1a78f0cf.webp" alt="Terraza" loading="lazy"><figcaption>Terraza</figcaption></div></figure><figure class="sl" data-t="Niños"><span class="vt">Niños</span><div class="ph"><img src="uploads/img-2584-2.webp" alt="Niños" loading="lazy"><figcaption>Niños</figcaption></div></figure></div>
   </section>
 
   <footer><b>Valle Aventura</b>Callejón Los Pretiles 211 · Valle Las Trancas · Nevados de Chillán</footer>
@@ -395,7 +403,18 @@
       el.classList.toggle('on',i===act);
     });
   }
-  var lock=0;
+  var lock=0, idleI=-1, idleT=null, vis=false;
+  function idleStep(){
+    if(act>=0||!vis) return;
+    var prev=idleI; idleI=(idleI+1)%n;
+    sl[idleI].classList.add('say');
+    var cur=idleI; setTimeout(function(){sl[cur].classList.remove('say')},1500);
+  }
+  function idleStart(){ if(!idleT){ idleStep(); idleT=setInterval(idleStep,650);} }
+  function idleStop(){ clearInterval(idleT); idleT=null; sl.forEach(function(e){e.classList.remove('say')}); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ vis=en[0].isIntersecting; if(vis&&act<0) idleStart(); else idleStop(); },{threshold:.3}).observe(g);
+  } else { vis=true; idleStart(); }
   function hit(x){
     for(var i=0;i<n;i++){var r=sl[i].getBoundingClientRect(); if(x>=r.left&&x<=r.right) return i;}
     return -1;
@@ -404,12 +423,12 @@
     var now=Date.now(); if(now<lock) return;
     if(act>=0){var r=sl[act].getBoundingClientRect(); if(e.clientX>=r.left-2&&e.clientX<=r.right+2) return;}
     var i=hit(e.clientX); if(i<0||i===act) return;
-    act=i; lock=now+420; lay();
+    act=i; lock=now+420; g.classList.add('hov'); idleStop(); lay();
   });
   sl.forEach(function(el,i){
-    el.addEventListener('click',function(){act=(act===i?-1:i);lock=Date.now()+420;lay()});
+    el.addEventListener('click',function(){act=(act===i?-1:i);lock=Date.now()+420;g.classList.toggle('hov',act>=0); if(act>=0) idleStop(); else if(vis) idleStart(); lay()});
   });
-  g.addEventListener('mouseleave',function(){act=-1;lock=0;lay()});
+  g.addEventListener('mouseleave',function(){act=-1;lock=0;g.classList.remove('hov');lay(); if(vis) idleStart();});
   lay();
 })();
 </script>

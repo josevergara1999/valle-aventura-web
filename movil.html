@@ -187,6 +187,9 @@
        ════════════════════════════════════════════════════════════════════ -->
   <header data-screen-label="Hero móvil" style="position:relative;margin:-10px -10px 0;padding:0 0 20px;overflow:hidden;isolation:isolate">
 
+    <!-- Fondo negro: la foto se disuelve hacia negro, no hacia la textura de la pagina -->
+    <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;background:#05080b"></div>
+
     <!-- ── Capa de foto. Absoluta y detrás de todo. Se disuelve por abajo ── -->
     <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;
          -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.6) 78%,transparent 100%);

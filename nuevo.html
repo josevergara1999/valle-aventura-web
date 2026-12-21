@@ -112,6 +112,63 @@
   .sl.on figcaption{opacity:1}
   @media (max-width:900px){.g3{height:520px}.sl{width:34px}.sl.on{width:min(280px,46vw)}}
   @media (max-width:520px){.g3{height:450px;gap:4px;padding-bottom:140px}.sl{width:22px;border-radius:9px}.sl .vt{font-size:11px}.sl.on{width:190px}.sl:nth-child(n+8){display:none}}
+  /* ---- destino (contadores + linea del año) ---- */
+  .destino{padding:70px 26px 10px}
+  .destino .dh{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:end;margin-bottom:36px}
+  .destino h4,.act h4{margin:0 0 8px;font:800 11.5px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+  .destino h2,.act h2{font-size:clamp(28px,3.4vw,44px);line-height:1.05}
+  .destino h2 em,.act h2 em{font-style:italic;font-weight:300;color:var(--tq2)}
+  .cnt{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid rgba(31,42,36,.14)}
+  .cnt div{padding:4px 18px;border-right:1px solid rgba(31,42,36,.14)}
+  .cnt b{display:block;font:800 clamp(34px,3.6vw,52px)/1 'Raleway',sans-serif;color:var(--tq2)}
+  .cnt b small{font-size:.42em;font-weight:700;margin-left:4px;color:var(--tinta)}
+  .cnt span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:var(--suave)}
+  .year{background:var(--papel);border-radius:var(--radio);padding:26px 28px 22px;box-shadow:0 20px 50px -30px rgba(20,30,25,.35)}
+  .yr12,.yrow{display:grid;grid-template-columns:130px repeat(12,1fr);align-items:center;column-gap:4px}
+  .yr12 span{font:700 11px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);text-align:center;padding-bottom:10px}
+  .yr12 span:first-child{text-align:left}
+  .yrow{height:34px;border-top:1px solid rgba(31,42,36,.08)}
+  .yrow>em{font:700 13px 'Manrope',sans-serif;font-style:normal;color:var(--tinta)}
+  .yrow i{display:block;height:12px;border-radius:99px;background:var(--tq-grad);transform:scaleX(0);transform-origin:left center;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+  .yrow i.w{background:linear-gradient(135deg,#9db8d6,#6f93bb)}
+  .year.in .yrow i{transform:scaleX(1)}
+  .year small{display:block;margin-top:14px;font-size:12px;color:var(--suave)}
+  /* ---- actividades (mapa) ---- */
+  .act{padding:80px 26px 20px}
+  .act .ah{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .seasons{display:inline-flex;background:var(--gris);border-radius:99px;padding:4px}
+  .seasons button{border:0;background:transparent;font:800 12px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:99px;cursor:pointer;color:var(--suave);transition:.25s}
+  .seasons button.on{background:var(--papel);color:var(--tq2);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .actwrap{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:stretch}
+  .mapa{position:relative;border-radius:var(--radio);overflow:hidden;background:#efe6cf;min-height:420px;box-shadow:0 20px 50px -30px rgba(20,30,25,.45)}
+  .mapa>img{display:block;width:100%;height:100%;object-fit:cover}
+  .pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;transition:opacity .35s,filter .35s}
+  .pin i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tq-grad);color:#fff;font:800 12px/30px 'Manrope',sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 4px rgba(255,255,255,.75),0 6px 14px rgba(0,0,0,.3);transition:transform .25s}
+  .pin span{background:#fff;color:var(--tinta);font:800 11px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:99px;box-shadow:0 6px 14px rgba(0,0,0,.2);white-space:nowrap}
+  .pin:hover i,.pin.sel i{transform:scale(1.18)}
+  .pin.sel i{animation:pulso 1.8s infinite}
+  .pin.sel span{background:var(--tinta);color:#fff}
+  .pin.off{opacity:.4;filter:grayscale(1)}
+  .pin.off:hover{opacity:.85}
+  .pin.casa i{background:linear-gradient(135deg,#f5b94a,#e08a1e)}
+  @keyframes pulso{0%{box-shadow:0 0 0 4px rgba(255,255,255,.75),0 0 0 4px rgba(60,192,211,.5)}70%{box-shadow:0 0 0 4px rgba(255,255,255,.75),0 0 0 16px rgba(60,192,211,0)}100%{box-shadow:0 0 0 4px rgba(255,255,255,.75),0 0 0 4px rgba(60,192,211,0)}}
+  .adet{background:var(--papel);border-radius:var(--radio);padding:14px;box-shadow:0 20px 50px -30px rgba(20,30,25,.35);display:flex;flex-direction:column}
+  .adet .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+  .adet .tabs button{border:0;background:var(--gris);font:700 12px 'Manrope',sans-serif;padding:8px 13px;border-radius:99px;cursor:pointer;color:var(--tinta)}
+  .adet .tabs button.on{background:var(--tq-grad);color:#fff}
+  .adet .ph2{height:210px;border-radius:16px;background-size:cover;background-position:center;position:relative}
+  .adet .ph2 em{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);font:800 11px 'Manrope',sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:99px;color:var(--tq2)}
+  .adet .bd{padding:16px 8px 6px;animation:fadeUp .5s both}
+  .adet h3{font-size:24px;margin:0 0 8px}
+  .adet p{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--suave)}
+  .adet .st{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .adet .st div{background:var(--gris);border-radius:12px;padding:8px 12px}
+  .adet .st small{display:block;font:700 10px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+  .adet .st b{font:800 14px 'Manrope',sans-serif}
+  .adet .cta{font-size:12.5px;font-weight:700;color:var(--tq2)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (max-width:900px){.destino .dh{grid-template-columns:1fr}.cnt{grid-template-columns:repeat(2,1fr)}.cnt div{padding:14px 18px;border-bottom:1px solid rgba(31,42,36,.14)}.actwrap{grid-template-columns:1fr}.mapa{min-height:320px}
+    .yr12,.yrow{grid-template-columns:90px repeat(12,1fr)}.pin span{display:none}.pin.sel span{display:block}}
   .servicios{padding:30px 26px 10px}
   .servicios h4{margin:0 0 26px;text-align:center;font:800 11.5px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
   .servicios ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;border-top:1px solid rgba(31,42,36,.14);border-bottom:1px solid rgba(31,42,36,.14)}
@@ -281,6 +338,30 @@
     <h4>Conoce la cabaña</h4>
     <h2>Cada rincón, <em>a tu medida</em></h2>
     <div class="g3" id="g3"><figure class="sl" data-t="Cocina"><span class="vt">Cocina</span><div class="ph"><img src="uploads/img-2557-2.webp" alt="Cocina" loading="lazy"><figcaption>Cocina</figcaption></div></figure><figure class="sl" data-t="Dormitorio"><span class="vt">Dormitorio</span><div class="ph"><img src="uploads/img-2569-2.webp" alt="Dormitorio" loading="lazy"><figcaption>Dormitorio</figcaption></div></figure><figure class="sl" data-t="La cabaña"><span class="vt">La cabaña</span><div class="ph"><img src="uploads/img-7692-2.webp" alt="La cabaña" loading="lazy"><figcaption>La cabaña</figcaption></div></figure><figure class="sl" data-t="Literas"><span class="vt">Literas</span><div class="ph"><img src="uploads/img-2578-2.webp" alt="Literas" loading="lazy"><figcaption>Literas</figcaption></div></figure><figure class="sl" data-t="Living"><span class="vt">Living</span><div class="ph"><img src="uploads/img-2558-2.webp" alt="Living" loading="lazy"><figcaption>Living</figcaption></div></figure><figure class="sl" data-t="Matrimonial"><span class="vt">Matrimonial</span><div class="ph"><img src="uploads/habitacion-mat.webp" alt="Matrimonial" loading="lazy"><figcaption>Matrimonial</figcaption></div></figure><figure class="sl" data-t="Piscina"><span class="vt">Piscina</span><div class="ph"><img src="uploads/img-5639-jpg-1-2.webp" alt="Piscina" loading="lazy"><figcaption>Piscina</figcaption></div></figure><figure class="sl" data-t="Comedor"><span class="vt">Comedor</span><div class="ph"><img src="uploads/img-2590-2.webp" alt="Comedor" loading="lazy"><figcaption>Comedor</figcaption></div></figure><figure class="sl" data-t="Entre árboles"><span class="vt">Entre árboles</span><div class="ph"><img src="uploads/img-5798-2.webp" alt="Entre árboles" loading="lazy"><figcaption>Entre árboles</figcaption></div></figure><figure class="sl" data-t="Principal"><span class="vt">Principal</span><div class="ph"><img src="uploads/img-2571-2.webp" alt="Principal" loading="lazy"><figcaption>Principal</figcaption></div></figure><figure class="sl" data-t="Terraza"><span class="vt">Terraza</span><div class="ph"><img src="uploads/20221028121649-img-4941-2-1a78f0cf.webp" alt="Terraza" loading="lazy"><figcaption>Terraza</figcaption></div></figure><figure class="sl" data-t="Niños"><span class="vt">Niños</span><div class="ph"><img src="uploads/img-2584-2.webp" alt="Niños" loading="lazy"><figcaption>Niños</figcaption></div></figure></div>
+  </section>
+
+  <section class="destino" id="destino">
+    <div class="dh">
+      <div><h4>En el corazón de la montaña</h4><h2>Un destino para vivirlo <em>todo el año</em></h2></div>
+      <div class="cnt">
+        <div><b data-n="15">0<small>min</small></b><span>a las Termas y al centro de ski</span></div>
+        <div><b data-n="3">0</b><span>cabañas entre bosque nativo</span></div>
+        <div><b data-n="9">0<small>pers.</small></b><span>capacidad de cada cabaña, 8 o 9</span></div>
+        <div><b data-n="12">0<small>meses</small></b><span>de actividades al aire libre</span></div>
+      </div>
+    </div>
+    <div class="year" id="year"><div class="yr12"><span>Mes</span><span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><div class="yrow"><em>Termas</em><i style="grid-column:2/14"></i></div><div class="yrow"><em>Centro de ski</em><i style="grid-column:7/11"></i></div><div class="yrow"><em>Raquetas de nieve</em><i style="grid-column:7/11"></i></div><div class="yrow"><em>Cabalgatas</em><i class="w" style="grid-column:11/14"></i><i class="w" style="grid-column:2/6;grid-row:1"></i></div><div class="yrow"><em>Bike Park</em><i class="w" style="grid-column:12/14"></i><i class="w" style="grid-column:2/6;grid-row:1"></i></div><div class="yrow"><em>Enduro MTB</em><i class="w" style="grid-column:12/14"></i><i class="w" style="grid-column:2/6;grid-row:1"></i></div><small>Turquesa: todo el año o con nieve. Azul: temporada sin nieve. Meses aproximados; consulta con tu host por cada operador.</small></div>
+  </section>
+
+  <section class="act" id="actividades">
+    <div class="ah">
+      <div><h4>Actividades</h4><h2>Dentro y fuera <em>del recinto</em></h2></div>
+      <div class="seasons" id="seasons"><button class="on" data-s="verano">Verano</button><button data-s="invierno">Invierno</button></div>
+    </div>
+    <div class="actwrap">
+      <div class="mapa" id="mapa"><img src="uploads/mapa-valle.webp" alt="Mapa ilustrado del valle" loading="lazy"></div>
+      <aside class="adet" id="adet"></aside>
+    </div>
   </section>
 
   <footer><b>Valle Aventura</b>Callejón Los Pretiles 211 · Valle Las Trancas · Nevados de Chillán</footer>
@@ -458,6 +539,57 @@
   });
   g.addEventListener('mouseleave',function(){act=-1;lock=0;g.classList.remove('hov');lay(); if(vis) idleStart();});
   lay();
+})();
+</script>
+<script src="./actividades-data.js"></script>
+<script>
+(function(){
+  var A=window.VA_ACTS||{recinto:[],exterior:[]};
+  var by={}; A.exterior.forEach(function(a){by[a.id]=a});
+  var pins=[{id:'casa',x:31,y:50,l:'Tu cabaña',s:'ambas',n:'⌂'},
+    {id:'termas',x:39,y:22,l:'Termas',s:'ambas'},{id:'ski',x:82,y:24,l:'Centro de ski',s:'invierno'},
+    {id:'bikepark',x:85,y:41,l:'Bike Park',s:'verano'},{id:'enduro',x:80,y:72,l:'Enduro MTB',s:'verano'},
+    {id:'cabalgatas',x:14,y:80,l:'Cabalgatas',s:'ambas'},{id:'raquetas',x:11,y:20,l:'Raquetas',s:'invierno'}];
+  var mapa=document.getElementById('mapa'), det=document.getElementById('adet'), season='verano', cur='casa', tab=0;
+  function url(bg){var m=/url\('([^']+)'\)/.exec(bg||''); return m?"url('"+m[1]+"') center/cover no-repeat":(bg||'#cfe3e6');}
+  function card(a){
+    var st=(a.stats||[]).map(function(x){return '<div><small>'+x.label+'</small><b>'+x.value+'</b></div>'}).join('');
+    return '<div class="ph2" style="background:'+url(a.bg)+'"><em>'+a.meta+'</em></div><div class="bd"><h3>'+a.nombre+'</h3><p>'+(a.long||a.desc)+'</p><div class="st">'+st+'</div><div class="cta">'+a.cta+'</div></div>';
+  }
+  function render(){
+    var h='';
+    if(cur==='casa'){
+      h='<div class="tabs">'+A.recinto.map(function(a,i){return '<button data-t="'+i+'" class="'+(i===tab?'on':'')+'">'+a.nombre+'</button>'}).join('')+'</div>'+card(A.recinto[tab]);
+    } else h=card(by[cur]);
+    det.innerHTML=h;
+    [].forEach.call(det.querySelectorAll('.tabs button'),function(b){b.onclick=function(){tab=+b.getAttribute('data-t');render()}});
+    [].forEach.call(mapa.querySelectorAll('.pin'),function(p){p.classList.toggle('sel',p.getAttribute('data-id')===cur)});
+  }
+  function dim(){
+    [].forEach.call(mapa.querySelectorAll('.pin'),function(p){
+      var s=p.getAttribute('data-s'); p.classList.toggle('off',s!=='ambas'&&s!==season);
+    });
+  }
+  pins.forEach(function(p,i){
+    var b=document.createElement('button'); b.className='pin'+(p.id==='casa'?' casa':''); b.setAttribute('data-id',p.id); b.setAttribute('data-s',p.s);
+    b.style.left=p.x+'%'; b.style.top=p.y+'%'; b.innerHTML='<i>'+(p.n||i)+'</i><span>'+p.l+'</span>';
+    b.onclick=function(){cur=p.id;render()}; mapa.appendChild(b);
+  });
+  [].forEach.call(document.querySelectorAll('#seasons button'),function(b){
+    b.onclick=function(){season=b.getAttribute('data-s');[].forEach.call(document.querySelectorAll('#seasons button'),function(x){x.classList.toggle('on',x===b)});dim()};
+  });
+  dim(); render();
+  // contadores y linea del año
+  function io(el,fn,th){ if(!('IntersectionObserver' in window)){fn();return} var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){fn();o.disconnect()}},{threshold:th||.35}); o.observe(el); }
+  var cn=document.querySelector('.cnt');
+  if(cn) io(cn,function(){
+    [].forEach.call(cn.querySelectorAll('b'),function(b){
+      var n=+b.getAttribute('data-n'), sm=b.querySelector('small'), t0=null;
+      function f(t){t0=t0||t; var k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); b.firstChild.nodeValue=Math.round(n*e); if(k<1) requestAnimationFrame(f)}
+      requestAnimationFrame(f);
+    });
+  });
+  var yr=document.getElementById('year'); if(yr) io(yr,function(){yr.classList.add('in')},.3);
 })();
 </script>
 </body>

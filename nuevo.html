@@ -91,13 +91,13 @@
   .sl{position:relative;margin:0;flex:0 0 auto;width:52px;height:var(--h,100%);border-radius:14px;cursor:pointer;
     transform:rotateY(var(--r,0deg));transform-style:preserve-3d;will-change:transform,width,height;backface-visibility:hidden;
     transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
-  .sl .ph{position:relative;z-index:1;width:100%;height:100%;border-radius:inherit;overflow:hidden;transition:transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .9s;box-shadow:0 18px 34px -12px rgba(20,30,25,.45)}
+  .sl .ph{position:relative;z-index:1;width:100%;height:100%;border-radius:inherit;overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;box-shadow:0 18px 34px -12px rgba(20,30,25,.45)}
   .sl.say .ph{transform:translateY(22px);box-shadow:0 26px 40px -14px rgba(20,30,25,.5)}
   .sl .vt{position:absolute;left:50%;top:100%;z-index:0;writing-mode:vertical-rl;white-space:nowrap;
     font:800 19px 'Raleway',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--tq2);
     transform:translate3d(-50%,-100%,-2px);opacity:0;filter:blur(2.2px);padding-top:10px;
     -webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent);
-    transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .9s;pointer-events:none}
+    transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .6s;pointer-events:none}
   .sl.say .vt{transform:translate3d(-50%,22px,-2px);opacity:1;filter:blur(1.2px)}
   .g3.hov .vt{opacity:0 !important}
   .sl img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -409,9 +409,9 @@
     if(act>=0||!vis) return;
     var prev=idleI; idleI=(idleI+1)%n;
     sl[idleI].classList.add('say');
-    var cur=idleI; setTimeout(function(){sl[cur].classList.remove('say')},1500);
+    var cur=idleI; setTimeout(function(){sl[cur].classList.remove('say')},800);
   }
-  function idleStart(){ if(!idleT){ idleStep(); idleT=setInterval(idleStep,650);} }
+  function idleStart(){ if(!idleT){ idleStep(); idleT=setInterval(idleStep,1450);} }
   function idleStop(){ clearInterval(idleT); idleT=null; sl.forEach(function(e){e.classList.remove('say')}); }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(en){ vis=en[0].isIntersecting; if(vis&&act<0) idleStart(); else idleStop(); },{threshold:.3}).observe(g);

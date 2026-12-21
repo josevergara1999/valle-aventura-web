@@ -557,14 +557,14 @@
 (function(){
   var A=window.VA_ACTS||{recinto:[],exterior:[]};
   var by={}; A.exterior.forEach(function(a){by[a.id]=a});
-  var pins=[{id:'casa',lat:-36.9165,lng:-71.4880,l:'Valle Aventura',s:'ambas',n:'⌂',d:'r'},
-    {id:'cabalgatas',lat:-36.9450,lng:-71.4700,l:'Cabalgatas',s:'ambas',d:'r'},
-    {id:'raquetas',lat:-36.8700,lng:-71.4000,l:'Raquetas',s:'invierno',d:'l'},
-    {id:'enduro',lat:-36.8750,lng:-71.3900,l:'Trekking · Enduro',s:'verano',d:'r'},
-    {id:'ski',t:1,lat:-36.9050,lng:-71.3700,l:'Centro de ski',s:'invierno',d:'l'},
-    {id:'termas',t:1,lat:-36.9100,lng:-71.4050,l:'Termas',s:'ambas',d:'b'},
-    {id:'bikepark',t:1,lat:-36.9200,lng:-71.3900,l:'Bike Park',s:'verano',d:'l'}];
-  var VIEW={lat:-36.905,lng:-71.43,z:12};
+  var pins=[{id:'casa',lat:-36.9023,lng:-71.51542,l:'Valle Aventura',s:'ambas',n:'⌂',d:'r'},
+    {id:'cabalgatas',lat:-36.91655,lng:-71.49276,l:'Cabalgatas',s:'ambas',d:'r'},
+    {id:'raquetas',lat:-36.87632,lng:-71.47207,l:'Raquetas',s:'invierno',d:'l'},
+    {id:'enduro',lat:-36.87948,lng:-71.46083,l:'Trekking · Enduro',s:'verano',d:'r'},
+    {id:'ski',t:1,lat:-36.90299,lng:-71.40971,l:'Centro de ski',s:'invierno',d:'l'},
+    {id:'termas',t:1,lat:-36.90414,lng:-71.40812,l:'Termas',s:'ambas',d:'b'},
+    {id:'bikepark',t:1,lat:-36.90951,lng:-71.42288,l:'Bike Park',s:'verano',d:'l'}];
+  var VIEW={lat:-36.89857,lng:-71.47207,z:13};
   var EDIT=/[?&]editar/.test(location.search);
   var mapa=document.getElementById('mapa'), det=document.getElementById('adet'), season='verano', cur='casa', tab=0;
   function url(bg){var m=/url\('([^']+)'\)/.exec(bg||''); return m?"url('"+m[1]+"') center/cover no-repeat":(bg||'#cfe3e6');}

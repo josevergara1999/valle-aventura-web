@@ -140,9 +140,10 @@
   .seasons button{border:0;background:transparent;font:800 12px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:99px;cursor:pointer;color:var(--suave);transition:.25s}
   .seasons button.on{background:var(--papel);color:var(--tq2);box-shadow:0 4px 14px rgba(0,0,0,.08)}
   .actwrap{display:grid;grid-template-columns:1fr;gap:22px}
-  .mapa{position:relative;border-radius:var(--radio);overflow:hidden;background:#16241c;aspect-ratio:2159/960;box-shadow:0 20px 50px -30px rgba(20,30,25,.45)}
+  .mapa{position:relative;border-radius:var(--radio);overflow:hidden;background:#16241c;aspect-ratio:2159/820;box-shadow:0 20px 50px -30px rgba(20,30,25,.45)}
   .mapa>img{display:block;width:100%;height:100%;object-fit:cover}
-  .mapa::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,40,36,.18),rgba(8,40,36,.34));pointer-events:none}
+  .mapa{isolation:isolate}.mapa .leaflet-container{width:100%;height:100%;background:#16241c;font:inherit}.mapa .leaflet-marker-icon.vpin{background:none;border:0}.mapa .pin{z-index:auto}.mapa .leaflet-control-attribution{font-size:10px}
+  .edbar{position:absolute;left:12px;bottom:12px;z-index:1000;background:#fff;border-radius:12px;padding:10px 12px;font:600 12px Manrope,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3)}.edbar button{margin-left:8px;border:0;background:#19b3a6;color:#fff;border-radius:8px;padding:6px 10px;font:700 12px Manrope,sans-serif;cursor:pointer}
   .rutas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
   .rutas path{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1 7;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8}
   .pin{z-index:2}
@@ -250,6 +251,8 @@
     .calbox{grid-template-columns:1fr;padding:22px;gap:26px}
   }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -367,7 +370,7 @@
       <div class="seasons" id="seasons"><button class="on" data-s="verano">Verano</button><button data-s="invierno">Invierno</button></div>
     </div>
     <div class="actwrap">
-      <div class="mapa" id="mapa"><img src="uploads/mapa-real.webp" alt="Mapa satelital de Las Trancas y Nevados de Chillán" loading="lazy"><svg class="rutas" id="rutas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+      <div class="mapa" id="mapa"></div>
       <aside class="adet" id="adet"></aside>
     </div>
   </section>
@@ -554,13 +557,15 @@
 (function(){
   var A=window.VA_ACTS||{recinto:[],exterior:[]};
   var by={}; A.exterior.forEach(function(a){by[a.id]=a});
-  var pins=[{id:'casa',x:30.2,y:52.8,l:'Valle Aventura',s:'ambas',n:'⌂',d:'r'},
-    {id:'cabalgatas',x:42.2,y:79.4,l:'Cabalgatas',s:'ambas',d:'r'},
-    {id:'raquetas',x:70.4,y:23.4,l:'Raquetas',s:'invierno',d:'l'},
-    {id:'enduro',x:74.4,y:28.6,l:'Trekking · Enduro',s:'verano',d:'r'},
-    {id:'ski',t:1,x:90.9,y:50.6,l:'Centro de ski',s:'invierno',d:'l'},
-    {id:'termas',t:1,x:92.4,y:58.6,l:'Termas',s:'ambas',d:'b'},
-    {id:'bikepark',t:1,x:86.4,y:61.4,l:'Bike Park',s:'verano',d:'l'}];
+  var pins=[{id:'casa',lat:-36.9165,lng:-71.4880,l:'Valle Aventura',s:'ambas',n:'⌂',d:'r'},
+    {id:'cabalgatas',lat:-36.9450,lng:-71.4700,l:'Cabalgatas',s:'ambas',d:'r'},
+    {id:'raquetas',lat:-36.8700,lng:-71.4000,l:'Raquetas',s:'invierno',d:'l'},
+    {id:'enduro',lat:-36.8750,lng:-71.3900,l:'Trekking · Enduro',s:'verano',d:'r'},
+    {id:'ski',t:1,lat:-36.9050,lng:-71.3700,l:'Centro de ski',s:'invierno',d:'l'},
+    {id:'termas',t:1,lat:-36.9100,lng:-71.4050,l:'Termas',s:'ambas',d:'b'},
+    {id:'bikepark',t:1,lat:-36.9200,lng:-71.3900,l:'Bike Park',s:'verano',d:'l'}];
+  var VIEW={lat:-36.905,lng:-71.43,z:12};
+  var EDIT=/[?&]editar/.test(location.search);
   var mapa=document.getElementById('mapa'), det=document.getElementById('adet'), season='verano', cur='casa', tab=0;
   function url(bg){var m=/url\('([^']+)'\)/.exec(bg||''); return m?"url('"+m[1]+"') center/cover no-repeat":(bg||'#cfe3e6');}
   function card(a){
@@ -581,16 +586,33 @@
       var s=p.getAttribute('data-s'); p.classList.toggle('off',s!=='ambas'&&s!==season);
     });
   }
+  var map=L.map(mapa,{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,minZoom:10,maxZoom:17}).setView([VIEW.lat,VIEW.lng],VIEW.z);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Imágenes © Esri, Maxar, Earthstar Geographics',maxZoom:17}).addTo(map);
+  map.on('click',function(){map.scrollWheelZoom.enable()}); mapa.addEventListener('mouseleave',function(){map.scrollWheelZoom.disable()});
+  var lines=[];
+  function drawLines(){
+    lines.forEach(function(l){map.removeLayer(l)}); lines=[];
+    pins.slice(1).forEach(function(p){lines.push(L.polyline([[pins[0].lat,pins[0].lng],[p.lat,p.lng]],{color:'#fff',weight:2,opacity:.85,dashArray:'2 8',lineCap:'round',interactive:false}).addTo(map))});
+  }
   pins.forEach(function(p,i){
-    var b=document.createElement('button'); b.className='pin'+(p.id==='casa'?' casa':'')+(p.d==='l'?' l':p.d==='b'?' b':'')+(p.t?' tip':''); b.setAttribute('data-id',p.id); b.setAttribute('data-s',p.s);
-    b.style.left=p.x+'%'; b.style.top=p.y+'%'; b.innerHTML='<i>'+(p.n||i)+'</i><span>'+p.l+'</span>';
-    b.onclick=function(){cur=p.id;render()}; mapa.appendChild(b);
+    var cls='pin'+(p.id==='casa'?' casa':'')+(p.d==='l'?' l':p.d==='b'?' b':'')+(p.t?' tip':'');
+    var ic=L.divIcon({className:'vpin',iconSize:[0,0],html:'<button class="'+cls+'" data-id="'+p.id+'" data-s="'+p.s+'"><i>'+(p.n||i)+'</i><span>'+p.l+'</span></button>'});
+    var m=L.marker([p.lat,p.lng],{icon:ic,draggable:EDIT,keyboard:false}).addTo(map);
+    m.on('click',function(){cur=p.id;render()});
+    m.on('drag',function(){var q=m.getLatLng();p.lat=q.lat;p.lng=q.lng;drawLines()});
   });
+  drawLines();
+  if(EDIT){
+    var bar=document.createElement('div'); bar.className='edbar'; bar.innerHTML='Modo edición: arrastra los pines <button>Copiar posiciones</button>'; mapa.appendChild(bar);
+    L.DomEvent.disableClickPropagation(bar);
+    bar.querySelector('button').onclick=function(){
+      var c=map.getCenter(), out={vista:{lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5),z:map.getZoom()},pines:pins.map(function(p){return {id:p.id,lat:+p.lat.toFixed(5),lng:+p.lng.toFixed(5)}})};
+      var t=JSON.stringify(out); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){bar.querySelector('button').textContent='¡Copiado!'},function(){prompt('Copia este texto:',t)});
+    };
+  }
   [].forEach.call(document.querySelectorAll('#seasons button'),function(b){
     b.onclick=function(){season=b.getAttribute('data-s');[].forEach.call(document.querySelectorAll('#seasons button'),function(x){x.classList.toggle('on',x===b)});dim()};
   });
-  var rs=document.getElementById('rutas');
-  if(rs){var c=pins[0]; rs.innerHTML=pins.slice(1).map(function(p){var mx=(c.x+p.x)/2, my=Math.min(c.y,p.y)-(Math.abs(p.x-c.x)>30?8:3); return '<path d="M'+c.x+' '+c.y+' Q'+mx+' '+my+' '+p.x+' '+p.y+'"/>'}).join('');}
   dim(); render();
   // contadores y linea del año
   function io(el,fn,th){ if(!('IntersectionObserver' in window)){fn();return} var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){fn();o.disconnect()}},{threshold:th||.35}); o.observe(el); }

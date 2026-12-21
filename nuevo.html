@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Valle Aventura · Cabañas en Valle Las Trancas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#f3eee2; --crema2:#ebe4d3; --papel:#fbf9f3; --tinta:#1f2a24; --suave:#5d675f;
+    --tq1:#3cc0d3; --tq2:#1f8296; --tq-grad:linear-gradient(135deg,#3cc0d3,#1f8296);
+    --radio:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;overflow-x:hidden;background:var(--crema);color:var(--tinta);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;margin:0;letter-spacing:-.01em}
+  .wrap{max-width:1280px;margin:0 auto;padding:18px 18px 0}
+
+  /* ---------- HERO ---------- */
+  .heroimg{position:relative;border-radius:var(--radio);overflow:hidden;min-height:640px;color:#fff;
+    background:#1b2a22 url('uploads/img-7692-2.webp') center 40%/cover no-repeat;padding:26px 38px 150px;display:flex;flex-direction:column}
+  .heroimg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,15,.45) 0%,rgba(10,20,15,.05) 38%,rgba(10,20,15,.62) 100%),linear-gradient(90deg,rgba(10,20,15,.5),transparent 60%)}
+  .heroimg>*{position:relative}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  nav .logo{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:.04em}
+  nav .logo img{height:36px;width:auto}
+  nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:12.5px;font-weight:600;letter-spacing:.03em}
+  nav ul a{opacity:.92}nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font-family:'Manrope',sans-serif;
+    font-weight:800;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--tq-grad);
+    padding:15px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(31,130,150,.32);transition:transform .2s,box-shadow .2s,filter .2s}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn.sm{padding:11px 20px}
+  .btn.ghost{background:transparent;color:var(--tinta);border:1.5px solid rgba(31,42,36,.4);box-shadow:none}
+  .heroTxt{margin-top:auto;max-width:560px;padding-bottom:6px}
+  .heroTxt h1{font-size:clamp(46px,6.2vw,86px);line-height:.98;font-weight:500}
+  .heroTxt h1 em{font-style:italic;color:#bfeaf1}
+  .heroTxt p{font-size:14.5px;line-height:1.7;max-width:420px;margin:18px 0 26px;color:rgba(255,255,255,.9)}
+  .chips{position:absolute!important;right:38px;bottom:150px;display:flex;gap:26px;font-size:12.5px;font-weight:600;letter-spacing:.03em;align-items:center}
+  .chips span{display:flex;align-items:center;gap:8px}.chips i{display:block;width:34px;height:1px;background:rgba(255,255,255,.6)}
+
+  /* play del tour */
+  .play{position:absolute!important;right:17%;top:36%;width:150px;height:150px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.95);
+    background:url('uploads/psx-20211023-160323-1-1-2.webp') center/cover;display:flex;align-items:center;justify-content:center;transition:transform .3s,box-shadow .3s;
+    box-shadow:0 0 0 10px rgba(255,255,255,.14),0 14px 40px rgba(0,0,0,.35);padding:0;color:#fff}
+  .play::before{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(10,20,15,.38)}
+  .play:hover{transform:scale(1.06)}
+  .play svg{position:relative;width:34px;height:34px}
+  .play small{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;line-height:1.25}
+  .play .ring{position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(255,255,255,.45);animation:pulso 2.6s ease-out infinite}
+  @keyframes pulso{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+
+  /* tour que se expande */
+  #tour{position:absolute!important;z-index:20;overflow:hidden;background:#111 url('uploads/psx-20211023-160323-1-1-2.webp') center/cover;
+    transition:left .75s cubic-bezier(.65,0,.25,1),top .75s cubic-bezier(.65,0,.25,1),width .75s cubic-bezier(.65,0,.25,1),height .75s cubic-bezier(.65,0,.25,1),border-radius .75s cubic-bezier(.65,0,.25,1);display:none}
+  #tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s}
+  #tour.listo iframe{opacity:1}
+  #tourX{position:absolute;top:18px;right:18px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:rgba(20,30,25,.72);color:#fff;font-size:20px;line-height:1;display:none;backdrop-filter:blur(6px)}
+  #tour.listo #tourX{display:block}
+  #tourX:hover{background:rgba(20,30,25,.92)}
+
+  /* ---------- tarjetas 01 02 03 ---------- */
+  .cards{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr) 1.05fr;gap:18px;margin:-118px 26px 0;align-items:end}
+  .card{position:relative;height:210px;border-radius:20px;overflow:hidden;border:4px solid var(--crema);background:#222 center/cover;color:#fff;cursor:pointer;
+    box-shadow:0 18px 40px rgba(31,42,36,.22);transition:transform .3s}
+  .card:hover{transform:translateY(-6px)}
+  .card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.72))}
+  .card div{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end}
+  .card h3{font-size:25px;line-height:1.02;font-weight:500}
+  .card span{font-family:'Cormorant Garamond',serif;font-size:19px;opacity:.9}
+  .exp{padding:0 6px 6px;align-self:start;margin-top:136px}
+  .exp h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;margin:0 0 8px}
+  .exp p{font-size:12.5px;line-height:1.65;color:var(--suave);margin:0 0 14px}
+  .exp b{display:block;font-size:12px;font-weight:700}
+
+  /* ---------- reserva ---------- */
+  .sec{padding:90px 26px 0}
+  .reserva{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:56px;align-items:center}
+  .plan{background:var(--papel);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(31,42,36,.16)}
+  .plan header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .plan header i{width:64px;height:64px;border-radius:14px;background:url('uploads/img-7692-2.webp') center/cover;flex:none}
+  .plan header h3{font-size:25px;line-height:1.05}
+  .plan label{display:block;background:var(--crema);border-radius:12px;padding:10px 14px;margin-bottom:9px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+  .plan label input,.plan label select{display:block;width:100%;margin-top:4px;border:0;background:transparent;font:700 14px 'Manrope',sans-serif;color:var(--tinta);outline:none;padding:0}
+  .plan .btn{width:100%;margin-top:6px}
+  .frase h2{font-size:clamp(40px,4.6vw,64px);line-height:1.02}
+  .frase h2 em{font-style:italic;color:var(--tq2)}
+  .frase p{font-size:15px;line-height:1.75;color:var(--suave);max-width:520px;margin:20px 0 26px}
+  .frase .foto{margin-top:30px;height:260px;border-radius:24px;background:url('uploads/img-2571-2.webp') center 60%/cover;box-shadow:0 24px 60px rgba(31,42,36,.18)}
+
+  /* ---------- calendario ---------- */
+  #calendario{padding-bottom:70px}
+  .calbox{background:var(--papel);border-radius:28px;padding:34px;box-shadow:0 24px 60px rgba(31,42,36,.14);display:grid;grid-template-columns:1.25fr 1fr;gap:44px}
+  .calbox h2{font-size:42px;line-height:1.05}
+  .calbox .sub{font-size:13px;color:var(--suave);margin:8px 0 22px}
+  .mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .mes strong{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;text-transform:capitalize}
+  .mes button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(31,42,36,.25);background:transparent;font-size:18px;cursor:pointer;color:var(--tinta)}
+  .mes button:hover{border-color:var(--tq2);color:var(--tq2)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .dow{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--tq2);padding-bottom:6px}
+  .d{aspect-ratio:1/.82;border:0;border-radius:12px;background:var(--crema);font:700 13.5px 'Manrope',sans-serif;color:var(--tinta);cursor:pointer;transition:background .15s,color .15s}
+  .d:hover:not(:disabled){background:#cdeef3}
+  .d:disabled{background:transparent;color:#b6b3a8;cursor:not-allowed;text-decoration:line-through}
+  .d.vac{visibility:hidden}
+  .d.rango{background:#cdeef3;border-radius:6px}
+  .d.sel{background:var(--tq-grad);color:#fff;box-shadow:0 6px 14px rgba(31,130,150,.35)}
+  .leyenda{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:11.5px;color:var(--suave)}
+  .leyenda span{display:flex;align-items:center;gap:7px}.leyenda b{width:12px;height:12px;border-radius:4px;display:block}
+  .resumen{background:var(--crema);border-radius:20px;padding:26px;align-self:start}
+  .resumen h3{font-size:28px;margin-bottom:14px}
+  .fila{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(31,42,36,.1);font-size:13.5px}
+  .fila span{color:var(--suave)}.fila b{text-align:right}
+  .total{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--tq2)}
+  .resumen .btn{width:100%;margin-top:18px}
+  .nota{font-size:11px;color:var(--suave);line-height:1.6;margin-top:12px}
+  footer{padding:36px 26px 40px;text-align:center;font-size:12px;color:var(--suave)}
+  footer b{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--tinta);display:block;margin-bottom:4px}
+
+  /* ---------- teléfono ---------- */
+  @media (max-width:900px){
+    .heroimg{min-height:640px;padding:20px 20px 120px}
+    nav ul{display:none}
+    .chips{display:none!important}
+    .play{right:20px;top:auto;bottom:230px;width:112px;height:112px}
+    .play small{bottom:13px;font-size:9px}
+    .play svg{width:26px;height:26px}
+    .cards{grid-template-columns:1fr 1fr 1fr;margin:-90px 12px 0;gap:10px}
+    .card{height:150px;border-width:3px}.card h3{font-size:17px}.card span{font-size:15px}
+    .card div{left:10px;right:10px;bottom:10px}
+    .exp{grid-column:1/-1;padding:6px 6px 0;margin-top:6px}
+    .sec{padding:56px 14px 0}
+    .reserva{grid-template-columns:1fr;gap:30px}
+    .frase{order:-1}
+    .calbox{grid-template-columns:1fr;padding:22px;gap:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="heroimg" id="hero">
+    <nav>
+      <a class="logo" href="#hero"><img src="uploads/va-logo.webp" alt="" onerror="this.remove()">Valle Aventura</a>
+      <ul>
+        <li><a href="#hero">Inicio</a></li>
+        <li><a href="#espacios">Espacios</a></li>
+        <li><a href="#reserva">Reservar</a></li>
+        <li><a href="#calendario">Calendario</a></li>
+        <li><a href="https://wa.me/56982398527" target="_blank" rel="noopener">Contacto</a></li>
+      </ul>
+      <a class="btn sm" href="#calendario">Reserva tu estadía</a>
+    </nav>
+
+    <div class="heroTxt">
+      <h1>Bosque.<br>Silencio.<br><em>Tú.</em></h1>
+      <p>Tres cabañas equipadas para 8 y 9 personas en el Valle Las Trancas, a 15 minutos de las Termas de Chillán.</p>
+      <a class="btn" href="#calendario">Ver disponibilidad &nbsp;→</a>
+    </div>
+
+    <button class="play" id="play" aria-label="Ver el tour 3D de la cabaña">
+      <span class="ring"></span>
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <small>Tour 3D<br>de la cabaña</small>
+    </button>
+
+    <div class="chips"><span>Bosque nativo</span><i></i><span>Tinaja</span><i></i><span>Piscina</span></div>
+
+    <div id="tour"><button id="tourX" aria-label="Cerrar tour">✕</button></div>
+  </section>
+
+  <div class="cards" id="espacios">
+    <a class="card" href="index.html#cabanas" style="background-image:url('uploads/img-5639-jpg-1-2.webp')"><div><h3>La<br>piscina</h3><span>01</span></div></a>
+    <a class="card" href="index.html" style="background-image:url('images/act-cabalgatas.jpg')"><div><h3>Atractivos fuera<br>del recinto</h3><span>02</span></div></a>
+    <a class="card" href="index.html#cabanas" style="background-image:url('uploads/img-2558-2.webp')"><div><h3>Las<br>cabañas</h3><span>03</span></div></a>
+    <div class="exp">
+      <h4>La experiencia Valle Aventura</h4>
+      <p>Cabañas pensadas para bajar el ritmo: estufa a pellet, tinaja caliente, WiFi Starlink y piscina entre el bosque nativo.</p>
+      <b>★ 4.9 · Pet friendly · 8–9 huéspedes</b>
+    </div>
+  </div>
+
+  <section class="sec" id="reserva">
+    <div class="reserva">
+      <div class="plan">
+        <header><i></i><h3>Planifica<br>tu escape</h3></header>
+        <label>Llegada<input type="date" id="fIn"></label>
+        <label>Salida<input type="date" id="fOut"></label>
+        <label>Huéspedes<select id="fG"></select></label>
+        <button class="btn" id="fBtn">Ver disponibilidad</button>
+      </div>
+      <div class="frase">
+        <h2>Un lugar para <em>bajar el ritmo</em> y recargarte.</h2>
+        <p>Despierta entre árboles, desayuna con vista al valle y termina el día en la tinaja. Elige tus fechas y reserva en un par de pasos.</p>
+        <a class="btn ghost" href="index.html">Conocer más</a>
+        <div class="foto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="calendario">
+    <div class="calbox">
+      <div>
+        <h2>Elige tus fechas</h2>
+        <div class="sub">Estadía mínima de 2 noches. Puedes llegar el mismo día que sale otro huésped.</div>
+        <div class="mes"><button id="prev" aria-label="Mes anterior">‹</button><strong id="mesT"></strong><button id="next" aria-label="Mes siguiente">›</button></div>
+        <div class="grid" id="dows"></div>
+        <div class="grid" id="dias" style="margin-top:6px"></div>
+        <div class="leyenda"><span><b style="background:var(--crema)"></b>Libre</span><span><b style="background:#d8d4c8"></b>Ocupado</span><span><b style="background:var(--tq-grad)"></b>Tu selección</span></div>
+      </div>
+      <div class="resumen">
+        <h3>Tu estadía</h3>
+        <div class="fila"><span>Entrada</span><b id="rIn">—</b></div>
+        <div class="fila"><span>Salida</span><b id="rOut">—</b></div>
+        <div class="fila"><span>Noches</span><b id="rN">—</b></div>
+        <div class="fila"><span>Huéspedes</span><b id="rG">—</b></div>
+        <div class="fila"><span>Cabañas libres</span><b id="rC">—</b></div>
+        <div style="padding-top:14px"><span style="font-size:11px;color:var(--suave);letter-spacing:.1em;text-transform:uppercase;font-weight:800">Total estimado</span><div class="total" id="rT">—</div></div>
+        <a class="btn" id="rBtn" aria-disabled="true" style="pointer-events:none;opacity:.45">Reservar →</a>
+        <div class="nota" id="rNota">Elige entrada y salida en el calendario.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer><b>Valle Aventura</b>Callejón Los Pretiles 211 · Valle Las Trancas · Nevados de Chillán</footer>
+</div>
+
+<script src="./datos.js?v=2"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+
+  /* ---------- play: el círculo crece hasta llenar el marco ---------- */
+  var hero=$('hero'), tour=$('tour'), play=$('play'), abierto=false;
+  var TOUR='https://my.matterport.com/show/?m=UCuZEHFc1Xp&play=1&title=0&brand=0&help=0';
+  function rel(el){var a=el.getBoundingClientRect(),h=hero.getBoundingClientRect();return {l:a.left-h.left,t:a.top-h.top,w:a.width,h:a.height}}
+  function poner(r,rad){tour.style.left=r.l+'px';tour.style.top=r.t+'px';tour.style.width=r.w+'px';tour.style.height=r.h+'px';tour.style.borderRadius=rad}
+  var radHero=getComputedStyle(hero).borderRadius;
+  play.addEventListener('click',function(){
+    if(abierto)return; abierto=true;
+    var r=rel(play); tour.style.display='block'; tour.classList.remove('listo'); poner(r,'50%');
+    void tour.offsetWidth;
+    poner({l:0,t:0,w:hero.clientWidth,h:hero.clientHeight},radHero);
+    setTimeout(function(){
+      var f=document.createElement('iframe');
+      f.src=TOUR;f.title='Tour digital 3D';f.allowFullscreen=true;f.setAttribute('allow','xr-spatial-tracking; fullscreen; gyroscope; accelerometer');
+      tour.appendChild(f); setTimeout(function(){tour.classList.add('listo')},400);
+    },780);
+  });
+  $('tourX').addEventListener('click',function(){
+    var f=tour.querySelector('iframe'); tour.classList.remove('listo'); if(f)f.remove();
+    poner(rel(play),'50%');
+    setTimeout(function(){tour.style.display='none';abierto=false},780);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&abierto)$('tourX').click()});
+
+  /* ---------- calendario con disponibilidad real ---------- */
+  var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var hoy=new Date(); hoy.setHours(0,0,0,0);
+  var vista=new Date(hoy.getFullYear(),hoy.getMonth(),1), ini=null, fin=null;
+  var sel=$('fG'); for(var g=1;g<=9;g++){var o=document.createElement('option');o.value=g;o.textContent=g+(g===1?' huésped':' huéspedes');if(g===4)o.selected=true;sel.appendChild(o)}
+  ['L','M','M','J','V','S','D'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;$('dows').appendChild(e)});
+
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function suma(s,n){var d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)}
+  function cabs(){return (window.VA_DATOS&&VA_DATOS.cabanas&&VA_DATOS.cabanas())||[]}
+  function caben(){var g=+sel.value;return cabs().filter(function(c){return c.capacidad>=g})}
+  function libreNoche(c,d){return !c.reservas.some(function(r){return d>=r[0]&&d<r[1]})}
+  function nocheOcupada(d){var f=caben();return !f.length||f.every(function(c){return !libreNoche(c,d)})}
+  function cabsLibres(a,b){return caben().filter(function(c){for(var d=a;d<b;d=suma(d,1)){if(!libreNoche(c,d))return false}return true})}
+  function fmt(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+  function clp(n){return '$'+n.toLocaleString('es-CL')}
+
+  function pintar(){
+    $('mesT').textContent=MESES[vista.getMonth()]+' '+vista.getFullYear();
+    var cont=$('dias'); cont.innerHTML='';
+    var primero=(new Date(vista.getFullYear(),vista.getMonth(),1).getDay()+6)%7;
+    var n=new Date(vista.getFullYear(),vista.getMonth()+1,0).getDate();
+    for(var i=0;i<primero;i++){var v=document.createElement('button');v.className='d vac';cont.appendChild(v)}
+    for(var d=1;d<=n;d++){
+      var fecha=iso(new Date(vista.getFullYear(),vista.getMonth(),d));
+      var b=document.createElement('button'); b.className='d'; b.textContent=d; b.dataset.f=fecha;
+      var pasado=new Date(fecha+'T00:00:00')<hoy;
+      /* si ya hay entrada elegida, el día de salida puede estar "ocupado" (llega otro huésped ese día) */
+      var bloqueado=pasado||(nocheOcupada(fecha)&&!(ini&&!fin&&fecha>ini));
+      if(bloqueado)b.disabled=true;
+      if(ini&&fecha===ini||fin&&fecha===fin)b.classList.add('sel');
+      else if(ini&&fin&&fecha>ini&&fecha<fin)b.classList.add('rango');
+      cont.appendChild(b);
+    }
+  }
+  $('dias').addEventListener('click',function(e){
+    var b=e.target.closest('.d'); if(!b||b.disabled||!b.dataset.f)return; var f=b.dataset.f;
+    if(!ini||fin||f<=ini){ini=f;fin=null}
+    else{
+      var noches=Math.round((new Date(f)-new Date(ini))/86400000);
+      if(noches<2){$('rNota').textContent='La estadía mínima es de 2 noches.';return}
+      if(!cabsLibres(ini,f).length){$('rNota').textContent='Ese rango no tiene una cabaña libre todas las noches. Prueba con otras fechas.';ini=f;fin=null}
+      else fin=f;
+    }
+    pintar(); resumen();
+  });
+  $('prev').onclick=function(){vista=new Date(vista.getFullYear(),vista.getMonth()-1,1);pintar()};
+  $('next').onclick=function(){vista=new Date(vista.getFullYear(),vista.getMonth()+1,1);pintar()};
+  sel.addEventListener('change',function(){ini=fin=null;pintar();resumen()});
+
+  function resumen(){
+    var g=+sel.value, rb=$('rBtn');
+    $('rG').textContent=g+(g===1?' huésped':' huéspedes');
+    $('rIn').textContent=ini?fmt(ini):'—'; $('rOut').textContent=fin?fmt(fin):'—';
+    if(!(ini&&fin)){$('rN').textContent=$('rC').textContent=$('rT').textContent='—';
+      if(!/mínima|rango/.test($('rNota').textContent))$('rNota').textContent=ini?'Ahora elige la fecha de salida.':'Elige entrada y salida en el calendario.';
+      rb.style.pointerEvents='none';rb.style.opacity='.45';return}
+    var noches=Math.round((new Date(fin)-new Date(ini))/86400000), libres=cabsLibres(ini,fin).length;
+    $('rN').textContent=noches; $('rC').textContent=libres;
+    var q=window.VA_DATOS&&VA_DATOS.cotizarLocal?VA_DATOS.cotizarLocal(ini,fin,g,0):null;
+    $('rT').textContent=q&&q.ok?clp(q.total):'A consultar';
+    $('rNota').textContent=q&&q.ok?'Precio por la cabaña completa. Se paga un anticipo para confirmar.':'Escríbenos y te cotizamos estas fechas.';
+    var msg='Hola, quiero reservar una cabaña en Valle Aventura del '+fmt(ini)+' al '+fmt(fin)+' ('+noches+' noches) para '+g+' personas.';
+    rb.href='https://wa.me/56982398527?text='+encodeURIComponent(msg); rb.target='_blank'; rb.rel='noopener';
+    rb.style.pointerEvents='auto';rb.style.opacity='1';
+  }
+
+  /* selector de arriba: lleva las fechas al calendario */
+  $('fBtn').addEventListener('click',function(){
+    var a=$('fIn').value,b=$('fOut').value;
+    if(a&&b&&b>a&&Math.round((new Date(b)-new Date(a))/86400000)>=2&&cabsLibres(a,b).length){ini=a;fin=b;vista=new Date(a+'T00:00:00');vista.setDate(1)}
+    else if(a&&b){$('rNota').textContent='Esas fechas no están disponibles para tu grupo o son menos de 2 noches.'}
+    pintar();resumen();document.getElementById('calendario').scrollIntoView({behavior:'smooth'});
+  });
+  var m=iso(hoy);$('fIn').min=m;$('fOut').min=m;
+
+  pintar();resumen();
+  if(window.VA_DATOS&&VA_DATOS.cargar)VA_DATOS.cargar().then(function(){pintar();resumen()});
+})();
+</script>
+</body>
+</html>

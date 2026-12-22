@@ -770,7 +770,7 @@
     lb.classList.add('open');
     var go=function(){var b=box(); lbi.getBoundingClientRect(); lbi.style.transition=''; lbi.style.left=(innerWidth-b.w)/2+'px'; lbi.style.top=(innerHeight-b.h)/2+'px'; lbi.style.width=b.w+'px'; lbi.style.height=b.h+'px';};
     lbi.onload=function(){setTimeout(go,30)};
-    if(window.gTouch&&!window.gSalirVisto){ setTimeout(function(){ if(!lb.classList.contains('open')) return; var b=box(); gsalir.style.left=innerWidth/2+'px'; gsalir.style.top=((innerHeight+b.h)/2+16)+'px'; gsalir.classList.add('on'); },900); }
+    if(window.gTouch&&(window.gSalirVisto||0)<2){ setTimeout(function(){ if(!lb.classList.contains('open')) return; var b=box(); gsalir.style.left=innerWidth/2+'px'; gsalir.style.top=((innerHeight+b.h)/2+16)+'px'; gsalir.classList.add('on'); },900); }
     lbi.src=im.src;
     if(lbi.complete&&lbi.naturalWidth) setTimeout(go,30);
   }
@@ -784,7 +784,7 @@
     for(i=0;i<els.length;i++) els[i].style.transition='';
     lbi.style.left=r.left+'px'; lbi.style.top=r.top+'px'; lbi.style.width=r.width+'px'; lbi.style.height=r.height+'px';
     lb.classList.remove('open');
-    if(gsalir.classList.contains('on')){ window.gSalirVisto=true; gsalir.classList.remove('on'); }
+    if(gsalir.classList.contains('on')){ window.gSalirVisto=(window.gSalirVisto||0)+1; gsalir.classList.remove('on'); }
   }
   lb.addEventListener('click',closeLb);
   var tx0=0,ty0=0,tmov=false;
@@ -853,14 +853,14 @@
   }
   g.addEventListener('pointerenter',function(){ clearTimeout(tT); if(act<0) measure(); });
   /* Tutorial, 2.o paso: dedo sostenido sobre una foto -> "suelta" (una vez por visita) */
-  var gsu=document.getElementById('gsuelta'), sueltaT=null, sueltaVisto=false, lastX=0;
+  var gsu=document.getElementById('gsuelta'), sueltaT=null, sueltaVisto=0, lastX=0;
   function sueltaOff(){ clearTimeout(sueltaT); gsu.classList.remove('on'); }
   function sueltaArma(){
-    sueltaOff(); if(sueltaVisto) return;
+    sueltaOff(); if(sueltaVisto>=2) return;
     sueltaT=setTimeout(function(){
       if(act<0||ignora) return;
       var r=sl[act].getBoundingClientRect();
-      gsu.style.left=(r.left+r.width/2)+'px'; gsu.style.top=(r.top-6)+'px'; gsu.classList.add('on'); sueltaVisto=true;
+      gsu.style.left=(r.left+r.width/2)+'px'; gsu.style.top=(r.top-6)+'px'; gsu.classList.add('on'); sueltaVisto++;
     },220);
   }
   g.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch'){ lastX=e.clientX; } clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch'){ esTactil=true; ignora=!banda(e.clientY); sx=e.clientX; sy=e.clientY; horiz=false; if(ignora) return; } });

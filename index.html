@@ -167,6 +167,12 @@
   .gal3d h4{margin:0 0 6px;font:800 11.5px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
   .gal3d h2{font-size:clamp(28px,3.4vw,44px);margin:0 0 30px}
   .gal3d h2 em{font-style:italic;font-weight:300;color:var(--tq2)}
+  .gal3d{position:relative}
+  .ghint{position:absolute;left:50%;z-index:5;transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px 26px 17px;border-radius:20px;background:rgba(16,35,26,.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:800 11px 'Manrope',sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .5s;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+  .ghint.on{opacity:1}
+  .ghint .tr{position:relative;width:140px;height:2px;border-radius:2px;background:rgba(255,255,255,.35)}
+  .ghint .tr i{position:absolute;top:50%;left:0;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7fd6e2 55%,#19b3a6);box-shadow:0 0 16px rgba(127,214,226,.95),0 0 4px #fff;animation:gdes 1.7s cubic-bezier(.45,0,.55,1) infinite alternate}
+  @keyframes gdes{from{transform:translateX(0)}to{transform:translateX(122px)}}
   .g3{touch-action:pan-y;display:flex;justify-content:center;align-items:center;gap:6px;height:620px;box-sizing:border-box;perspective:1500px;perspective-origin:50% 45%;overflow:hidden;padding:20px 0 170px}
   .sl{position:relative;margin:0;flex:0 0 auto;width:52px;height:var(--h,100%);border-radius:14px;cursor:pointer;
     transform:rotateY(var(--r,0deg));transform-style:preserve-3d;will-change:transform,width,height;backface-visibility:hidden;
@@ -191,7 +197,7 @@
   .sl.on{width:min(340px,38vw);height:100%;--r:0deg !important;z-index:2;box-shadow:0 30px 50px -18px rgba(20,30,25,.6)}
   .sl.on figcaption{opacity:1}
   @media (max-width:900px){.g3{height:520px}.sl{width:34px}.sl.on{width:min(280px,46vw)}}
-  @media (max-width:520px){.gal3d{padding-left:8px;padding-right:8px}.g3{height:380px;gap:3px;padding:10px 0 40px}.sl{width:28px;flex:0 1 28px;min-width:10px;border-radius:10px}.sl .vt{font-size:11px}.sl.on{width:140px;flex:0 0 140px}}
+  @media (max-width:520px){.gal3d{padding-left:8px;padding-right:8px}.g3{height:480px;gap:3px;padding:10px 0 148px}.sl{width:28px;flex:0 1 28px;min-width:10px;border-radius:10px}.sl .vt{font-size:11px}.sl.on{width:140px;flex:0 0 140px}}
   /* ---- destino (contadores + linea del año) ---- */
   .destino{padding:70px 26px 10px}
   .destino .dh{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:end;margin-bottom:36px}
@@ -504,6 +510,7 @@
   <section class="gal3d" id="galeria">
     <h4>Conoce la cabaña</h4>
     <h2>Cada rincón, <em>a tu medida</em></h2>
+    <div class="ghint" id="ghint" aria-hidden="true"><span id="ghT">Desliza</span><div class="tr"><i></i></div></div>
     <div class="g3" id="g3"><figure class="sl" data-t="Cocina"><span class="vt">Cocina</span><div class="ph"><img src="uploads/img-2557-2.webp" alt="Cocina" loading="lazy"><figcaption>Cocina</figcaption></div></figure><figure class="sl" data-t="Dormitorio"><span class="vt">Dormitorio</span><div class="ph"><img src="uploads/img-2569-2.webp" alt="Dormitorio" loading="lazy"><figcaption>Dormitorio</figcaption></div></figure><figure class="sl" data-t="La cabaña"><span class="vt">La cabaña</span><div class="ph"><img src="uploads/img-7692-2.webp" alt="La cabaña" loading="lazy"><figcaption>La cabaña</figcaption></div></figure><figure class="sl" data-t="Literas"><span class="vt">Literas</span><div class="ph"><img src="uploads/img-2578-2.webp" alt="Literas" loading="lazy"><figcaption>Literas</figcaption></div></figure><figure class="sl" data-t="Living"><span class="vt">Living</span><div class="ph"><img src="uploads/img-2558-2.webp" alt="Living" loading="lazy"><figcaption>Living</figcaption></div></figure><figure class="sl" data-t="Matrimonial"><span class="vt">Matrimonial</span><div class="ph"><img src="uploads/habitacion-mat.webp" alt="Matrimonial" loading="lazy"><figcaption>Matrimonial</figcaption></div></figure><figure class="sl" data-t="Piscina"><span class="vt">Piscina</span><div class="ph"><img src="uploads/img-5639-jpg-1-2.webp" alt="Piscina" loading="lazy"><figcaption>Piscina</figcaption></div></figure><figure class="sl" data-t="Comedor"><span class="vt">Comedor</span><div class="ph"><img src="uploads/img-2590-2.webp" alt="Comedor" loading="lazy"><figcaption>Comedor</figcaption></div></figure><figure class="sl" data-t="Entre árboles"><span class="vt">Entre árboles</span><div class="ph"><img src="uploads/img-5798-2.webp" alt="Entre árboles" loading="lazy"><figcaption>Entre árboles</figcaption></div></figure><figure class="sl" data-t="Principal"><span class="vt">Principal</span><div class="ph"><img src="uploads/img-2571-2.webp" alt="Principal" loading="lazy"><figcaption>Principal</figcaption></div></figure><figure class="sl" data-t="Terraza"><span class="vt">Terraza</span><div class="ph"><img src="uploads/20221028121649-img-4941-2-1a78f0cf.webp" alt="Terraza" loading="lazy"><figcaption>Terraza</figcaption></div></figure><figure class="sl" data-t="Niños"><span class="vt">Niños</span><div class="ph"><img src="uploads/img-2584-2.webp" alt="Niños" loading="lazy"><figcaption>Niños</figcaption></div></figure></div>
   </section>
 
@@ -760,8 +767,15 @@
     var r=from.getBoundingClientRect();
     lbi.style.left=r.left+'px'; lbi.style.top=r.top+'px'; lbi.style.width=r.width+'px'; lbi.style.height=r.height+'px';
     lb.classList.remove('open');
+    if(esTactil){ setTimeout(cierra,60); }
   }
   lb.addEventListener('click',closeLb);
+  var tx0=0,ty0=0,tmov=false;
+  lb.addEventListener('touchstart',function(e){var t=e.touches[0];tx0=t.clientX;ty0=t.clientY;tmov=false},{passive:true});
+  lb.addEventListener('touchmove',function(e){
+    if(tmov) return; var t=e.touches[0];
+    if(Math.abs(t.clientX-tx0)>14||Math.abs(t.clientY-ty0)>14){ tmov=true; closeLb(); }
+  },{passive:true});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') closeLb()});
   var idleI=-1, idleT=null, vis=false;
   function idleStep(){
@@ -773,7 +787,7 @@
   function idleStart(){ if(!idleT){ idleStep(); idleT=setInterval(idleStep,2000);} }
   function idleStop(){ clearInterval(idleT); idleT=null; sl.forEach(function(e){e.classList.remove('say')}); }
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(en){ vis=en[0].isIntersecting; if(vis&&act<0) idleStart(); else idleStop(); },{threshold:.3}).observe(g);
+    new IntersectionObserver(function(en){ vis=en[0].isIntersecting; if(vis&&act<0) idleStart(); else idleStop(); if(vis) setTimeout(muestraHint,500); },{threshold:.3}).observe(g);
   } else { vis=true; idleStart(); }
   /* El piano decide la tira por la POSICION del puntero sobre el arco en reposo,
      no por la tira que quede debajo en ese instante. Así abrir una tira (que
@@ -789,19 +803,31 @@
     if(x<geo.start-6||x>geo.start+geo.tot+6) return -1;
     return Math.max(0,Math.min(n-1,Math.floor((x-geo.start)/geo.step)));
   }
+  var hint=document.getElementById('ghint'), hintVisto=false;
+  try{ if(sessionStorage.getItem('gh')) hintVisto=true }catch(e){}
+  if(hint&&window.matchMedia&&matchMedia('(hover: hover)').matches) document.getElementById('ghT').textContent='Pasa el mouse';
+  function muestraHint(){ if(hintVisto||!hint) return; hint.style.top=(g.offsetTop+g.offsetHeight*.4)+'px'; hint.classList.add('on'); }
+  function ocultaHint(){ if(!hint) return; hintVisto=true; hint.classList.remove('on'); try{sessionStorage.setItem('gh','1')}catch(e){} }
   function abre(x){
     var i=slot(x); if(i<0||i===act) return;
+    ocultaHint();
     act=i; g.classList.add('hov'); idleStop(); lay();
   }
   function cierra(){ act=-1; g.classList.remove('hov'); lay(); if(vis) idleStart(); }
   g.addEventListener('pointerenter',function(){ clearTimeout(tT); if(act<0) measure(); });
-  g.addEventListener('pointerdown',function(e){ clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch') abre(e.clientX); });
+  g.addEventListener('pointerdown',function(e){ clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch'){ esTactil=true; abre(e.clientX); } });
   g.addEventListener('pointermove',function(e){ if(!geo) measure(); abre(e.clientX); });
-  g.addEventListener('pointerup',function(e){ if(e.pointerType==='touch'){ clearTimeout(tT); tT=setTimeout(cierra,2600); } });
+  var esTactil=false, noClick=0;
+  g.addEventListener('pointerup',function(e){
+    if(e.pointerType!=='touch') return;
+    clearTimeout(tT);
+    if(act>=0){ noClick=Date.now()+700; openLb(sl[act]); } else cierra();
+  });
+  g.addEventListener('pointercancel',function(e){ if(e.pointerType==='touch'&&act>=0){ noClick=Date.now()+700; openLb(sl[act]); } });
   g.addEventListener('pointerleave',function(e){ if(e.pointerType!=='touch') cierra(); });
   window.addEventListener('resize',function(){ if(act>=0){act=-1;lay()} measure(); });
   sl.forEach(function(el,i){
-    el.addEventListener('click',function(){openLb(el)});
+    el.addEventListener('click',function(){ if(Date.now()<noClick) return; openLb(el); });
   });
   lay();
 })();

@@ -168,11 +168,14 @@
   .gal3d h2{font-size:clamp(28px,3.4vw,44px);margin:0 0 30px}
   .gal3d h2 em{font-style:italic;font-weight:300;color:var(--tq2)}
   .gal3d{position:relative}
-  .ghint{position:absolute;left:50%;z-index:5;transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px 26px 17px;border-radius:20px;background:rgba(16,35,26,.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:800 11px 'Manrope',sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .5s;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+  .ghint{position:absolute;left:50%;z-index:5;transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:500 italic 30px 'Raleway',sans-serif;letter-spacing:.04em;text-shadow:0 2px 16px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5);opacity:0;transition:opacity .5s}
   .ghint.on{opacity:1}
-  .ghint .tr{position:relative;width:140px;height:2px;border-radius:2px;background:rgba(255,255,255,.35)}
-  .ghint .tr i{position:absolute;top:50%;left:0;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7fd6e2 55%,#19b3a6);box-shadow:0 0 16px rgba(127,214,226,.95),0 0 4px #fff;animation:gdes 1.7s cubic-bezier(.45,0,.55,1) infinite alternate}
-  @keyframes gdes{from{transform:translateX(0)}to{transform:translateX(122px)}}
+  .ghint .tr{position:relative;width:190px;height:50px}
+  .ghint .tr:before,.ghint .tr:after{content:'';position:absolute;top:50%;width:11px;height:11px;margin-top:-6px;border:solid rgba(255,255,255,.9);border-width:0 0 2.5px 2.5px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+  .ghint .tr:before{left:0;transform:rotate(45deg)}
+  .ghint .tr:after{right:0;transform:rotate(-135deg)}
+  .ghint .tr i{position:absolute;top:50%;left:22px;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:2px solid #fff;background:rgba(60,192,211,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 0 0 7px rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35);animation:gdes 1.8s cubic-bezier(.45,0,.55,1) infinite alternate}
+  @keyframes gdes{from{transform:translateX(0)}to{transform:translateX(108px)}}
   .g3{touch-action:pan-y;display:flex;justify-content:center;align-items:center;gap:6px;height:620px;box-sizing:border-box;perspective:1500px;perspective-origin:50% 45%;overflow:hidden;padding:20px 0 170px}
   .sl{position:relative;margin:0;flex:0 0 auto;width:52px;height:var(--h,100%);border-radius:14px;cursor:pointer;
     transform:rotateY(var(--r,0deg));transform-style:preserve-3d;will-change:transform,width,height;backface-visibility:hidden;
@@ -510,7 +513,7 @@
   <section class="gal3d" id="galeria">
     <h4>Conoce la cabaña</h4>
     <h2>Cada rincón, <em>a tu medida</em></h2>
-    <div class="ghint" id="ghint" aria-hidden="true"><span id="ghT">Desliza</span><div class="tr"><i></i></div></div>
+    <div class="ghint" id="ghint" aria-hidden="true"><span id="ghT">desliza</span><div class="tr"><i></i></div></div>
     <div class="g3" id="g3"><figure class="sl" data-t="Cocina"><span class="vt">Cocina</span><div class="ph"><img src="uploads/img-2557-2.webp" alt="Cocina" loading="lazy"><figcaption>Cocina</figcaption></div></figure><figure class="sl" data-t="Dormitorio"><span class="vt">Dormitorio</span><div class="ph"><img src="uploads/img-2569-2.webp" alt="Dormitorio" loading="lazy"><figcaption>Dormitorio</figcaption></div></figure><figure class="sl" data-t="La cabaña"><span class="vt">La cabaña</span><div class="ph"><img src="uploads/img-7692-2.webp" alt="La cabaña" loading="lazy"><figcaption>La cabaña</figcaption></div></figure><figure class="sl" data-t="Literas"><span class="vt">Literas</span><div class="ph"><img src="uploads/img-2578-2.webp" alt="Literas" loading="lazy"><figcaption>Literas</figcaption></div></figure><figure class="sl" data-t="Living"><span class="vt">Living</span><div class="ph"><img src="uploads/img-2558-2.webp" alt="Living" loading="lazy"><figcaption>Living</figcaption></div></figure><figure class="sl" data-t="Matrimonial"><span class="vt">Matrimonial</span><div class="ph"><img src="uploads/habitacion-mat.webp" alt="Matrimonial" loading="lazy"><figcaption>Matrimonial</figcaption></div></figure><figure class="sl" data-t="Piscina"><span class="vt">Piscina</span><div class="ph"><img src="uploads/img-5639-jpg-1-2.webp" alt="Piscina" loading="lazy"><figcaption>Piscina</figcaption></div></figure><figure class="sl" data-t="Comedor"><span class="vt">Comedor</span><div class="ph"><img src="uploads/img-2590-2.webp" alt="Comedor" loading="lazy"><figcaption>Comedor</figcaption></div></figure><figure class="sl" data-t="Entre árboles"><span class="vt">Entre árboles</span><div class="ph"><img src="uploads/img-5798-2.webp" alt="Entre árboles" loading="lazy"><figcaption>Entre árboles</figcaption></div></figure><figure class="sl" data-t="Principal"><span class="vt">Principal</span><div class="ph"><img src="uploads/img-2571-2.webp" alt="Principal" loading="lazy"><figcaption>Principal</figcaption></div></figure><figure class="sl" data-t="Terraza"><span class="vt">Terraza</span><div class="ph"><img src="uploads/20221028121649-img-4941-2-1a78f0cf.webp" alt="Terraza" loading="lazy"><figcaption>Terraza</figcaption></div></figure><figure class="sl" data-t="Niños"><span class="vt">Niños</span><div class="ph"><img src="uploads/img-2584-2.webp" alt="Niños" loading="lazy"><figcaption>Niños</figcaption></div></figure></div>
   </section>
 
@@ -808,7 +811,7 @@
     return Math.max(0,Math.min(n-1,Math.floor((x-geo.start)/geo.step)));
   }
   var hint=document.getElementById('ghint'), hintVisto=false;
-  if(hint&&window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches) document.getElementById('ghT').textContent='Pasa el mouse';
+  if(hint&&window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches) document.getElementById('ghT').textContent='pasa el mouse';
   function muestraHint(){ if(hintVisto||!hint) return; hint.style.top=(g.offsetTop+g.offsetHeight*.4)+'px'; hint.classList.add('on'); }
   function ocultaHint(){ if(!hint) return; hintVisto=true; hint.classList.remove('on'); }
   function abre(x){

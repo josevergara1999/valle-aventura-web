@@ -861,7 +861,7 @@
       if(act<0||ignora) return;
       var r=sl[act].getBoundingClientRect();
       gsu.style.left=(r.left+r.width/2)+'px'; gsu.style.top=(r.top-6)+'px'; gsu.classList.add('on'); sueltaVisto=true;
-    },450);
+    },220);
   }
   g.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch'){ lastX=e.clientX; } clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch'){ esTactil=true; ignora=!banda(e.clientY); sx=e.clientX; sy=e.clientY; horiz=false; if(ignora) return; } });
   g.addEventListener('pointermove',function(e){

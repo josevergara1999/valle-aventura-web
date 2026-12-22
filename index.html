@@ -177,7 +177,7 @@
   .sl{position:relative;margin:0;flex:0 0 auto;width:52px;height:var(--h,100%);border-radius:14px;cursor:pointer;
     transform:rotateY(var(--r,0deg));transform-style:preserve-3d;will-change:transform,width,height;backface-visibility:hidden;
     transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1)}
-  .lb{position:fixed;inset:0;z-index:9999;background:rgba(10,18,14,0);display:flex;align-items:center;justify-content:center;visibility:hidden;transition:background .45s,visibility 0s .45s;cursor:zoom-out}
+  .lb{position:fixed;inset:0;z-index:9999;background:rgba(10,18,14,0);display:flex;align-items:center;justify-content:center;visibility:hidden;transition:background .55s,visibility 0s .6s;cursor:zoom-out}
   .lb.open{background:rgba(10,18,14,.88);visibility:visible;transition:background .45s}
   .lb img{position:fixed;object-fit:cover;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);transition:all .55s cubic-bezier(.2,.8,.2,1)}
   .lb .lbx{position:fixed;top:22px;right:26px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:400 26px/1 sans-serif;cursor:pointer;opacity:0;transition:opacity .4s .3s}
@@ -764,10 +764,14 @@
   }
   function closeLb(){
     if(!lb.classList.contains('open')) return;
+    /* cierro la tira primero y mido donde quedara en reposo (sin animar), para volar directo ahi */
+    cierra();
+    var els=document.querySelectorAll('#g3 .sl, #g3 .sl .ph'), i;
+    for(i=0;i<els.length;i++) els[i].style.transition='none';
     var r=from.getBoundingClientRect();
+    for(i=0;i<els.length;i++) els[i].style.transition='';
     lbi.style.left=r.left+'px'; lbi.style.top=r.top+'px'; lbi.style.width=r.width+'px'; lbi.style.height=r.height+'px';
     lb.classList.remove('open');
-    if(esTactil){ setTimeout(cierra,60); }
   }
   lb.addEventListener('click',closeLb);
   var tx0=0,ty0=0,tmov=false;
@@ -832,15 +836,34 @@
     dwellT=setTimeout(function(){ if(hot===i&&act<0){ ocultaHint(); act=i; lift(-1); g.classList.add('hov'); lay(); } },240);
   }
   g.addEventListener('pointerenter',function(){ clearTimeout(tT); if(act<0) measure(); });
-  g.addEventListener('pointerdown',function(e){ clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch'){ esTactil=true; abre(e.clientX); } });
-  g.addEventListener('pointermove',function(e){ if(!geo) measure(); if(e.pointerType==='mouse'){ ocultaHint(); mouseMove(e.clientX); } else abre(e.clientX); });
-  var esTactil=false, noClick=0;
+  g.addEventListener('pointerdown',function(e){ clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch'){ esTactil=true; ignora=!banda(e.clientY); sx=e.clientX; sy=e.clientY; horiz=false; if(ignora) return; abre(e.clientX); } });
+  g.addEventListener('pointermove',function(e){
+    if(!geo) measure();
+    var dentro=banda(e.clientY);
+    if(e.pointerType==='mouse'){
+      if(!dentro){ if(act>=0||hot>=0) cierra(); return; }
+      ocultaHint(); mouseMove(e.clientX);
+    } else {
+      if(ignora) return;
+      var dx=Math.abs(e.clientX-sx), dy=Math.abs(e.clientY-sy);
+      if(!horiz){
+        if(dy>9&&dy>dx){ ignora=true; cierra(); return; }   /* va hacia abajo/arriba: es scroll */
+        if(dx>9) horiz=true;
+      }
+      if(!dentro) return;
+      abre(e.clientX);
+    }
+  });
+  var esTactil=false, noClick=0, ignora=false, sx=0, sy=0, horiz=false;
+  /* Solo responde la franja donde están las fotos, no el aire de arriba y abajo. */
+  function banda(y){var gr=g.getBoundingClientRect(),cs=getComputedStyle(g);return y>=gr.top+parseFloat(cs.paddingTop)&&y<=gr.bottom-parseFloat(cs.paddingBottom)}
   g.addEventListener('pointerup',function(e){
     if(e.pointerType!=='touch') return;
     clearTimeout(tT);
+    if(ignora){ ignora=false; return; }
     if(act>=0){ noClick=Date.now()+700; openLb(sl[act]); } else cierra();
   });
-  g.addEventListener('pointercancel',function(e){ if(e.pointerType==='touch'&&act>=0){ noClick=Date.now()+700; openLb(sl[act]); } });
+  g.addEventListener('pointercancel',function(e){ if(e.pointerType==='touch'){ ignora=false; if(act>=0||hot>=0) cierra(); } });
   g.addEventListener('pointerleave',function(e){ if(e.pointerType!=='touch'){ cierra(); } });
   window.addEventListener('resize',function(){ if(act>=0){act=-1;lay()} measure(); });
   sl.forEach(function(el,i){

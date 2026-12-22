@@ -863,7 +863,7 @@
       gsu.style.left=(r.left+r.width/2)+'px'; gsu.style.top=(r.top-6)+'px'; gsu.classList.add('on'); sueltaVisto=true;
     },450);
   }
-  g.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch'){ window.gTouch=true; lastX=e.clientX; setTimeout(sueltaArma,0); } clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch'){ esTactil=true; ignora=!banda(e.clientY); sx=e.clientX; sy=e.clientY; horiz=false; if(ignora) return; abre(e.clientX); } });
+  g.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch'){ lastX=e.clientX; } clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch'){ esTactil=true; ignora=!banda(e.clientY); sx=e.clientX; sy=e.clientY; horiz=false; if(ignora) return; } });
   g.addEventListener('pointermove',function(e){
     if(!geo) measure();
     var dentro=banda(e.clientY);
@@ -875,9 +875,9 @@
       var dx=Math.abs(e.clientX-sx), dy=Math.abs(e.clientY-sy);
       if(!horiz){
         if(dy>9&&dy>dx){ ignora=true; sueltaOff(); cierra(); return; }   /* va hacia abajo/arriba: es scroll */
-        if(dx>9) horiz=true;
+        if(dx>9){ horiz=true; window.gTouch=true; lastX=e.clientX; sueltaArma(); }
       }
-      if(!dentro) return;
+      if(!dentro||!horiz) return;
       abre(e.clientX);
       if(Math.abs(e.clientX-lastX)>6){ lastX=e.clientX; sueltaArma(); }
     }
@@ -889,7 +889,9 @@
     if(e.pointerType!=='touch') return;
     clearTimeout(tT); sueltaOff();
     if(ignora){ ignora=false; return; }
-    if(act>=0){ noClick=Date.now()+700; openLb(sl[act]); } else cierra();
+    if(act>=0){ noClick=Date.now()+700; openLb(sl[act]); }
+    else if(!horiz&&banda(e.clientY)){ var ti=slot(e.clientX); if(ti>=0){ act=ti; noClick=Date.now()+700; openLb(sl[ti]); } else cierra(); }
+    else cierra();
   });
   g.addEventListener('pointercancel',function(e){ if(e.pointerType==='touch'){ sueltaOff(); ignora=false; if(act>=0||hot>=0) cierra(); } });
   g.addEventListener('pointerleave',function(e){ if(e.pointerType!=='touch'){ cierra(); } });

@@ -170,6 +170,7 @@
   .gal3d{position:relative}
   .ghint{position:absolute;left:50%;z-index:5;transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:500 italic 30px 'Raleway',sans-serif;letter-spacing:.04em;text-shadow:0 2px 16px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5);opacity:0;transition:opacity .5s}
   .ghint.on{opacity:1}
+  @media (hover:hover) and (pointer:fine){.ghint,.gtip{display:none!important}}
   .ghint .tr{position:relative;width:190px;height:50px}
   .ghint .tr:before,.ghint .tr:after{content:'';position:absolute;top:50%;width:11px;height:11px;margin-top:-6px;border:solid rgba(255,255,255,.9);border-width:0 0 2.5px 2.5px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
   .ghint .tr:before{left:0;transform:rotate(45deg)}

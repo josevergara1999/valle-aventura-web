@@ -191,7 +191,7 @@
   .sl.on{width:min(340px,38vw);height:100%;--r:0deg !important;z-index:2;box-shadow:0 30px 50px -18px rgba(20,30,25,.6)}
   .sl.on figcaption{opacity:1}
   @media (max-width:900px){.g3{height:520px}.sl{width:34px}.sl.on{width:min(280px,46vw)}}
-  @media (max-width:520px){.g3{height:400px;gap:4px;padding-bottom:50px}.sl{width:28px;border-radius:10px}.sl .vt{font-size:11px}.sl.on{width:150px}.sl:nth-child(n+8){display:none}}
+  @media (max-width:520px){.g3{height:380px;gap:4px;padding:10px 0 40px}.sl{width:44px;flex:0 1 44px;min-width:20px;border-radius:12px}.sl .vt{font-size:11px}.sl.on{width:150px;flex:0 0 150px}.sl:nth-child(n+8){display:none}}
   /* ---- destino (contadores + linea del año) ---- */
   .destino{padding:70px 26px 10px}
   .destino .dh{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:end;margin-bottom:36px}
@@ -285,6 +285,17 @@
   .plan label{display:block;background:var(--gris);border-radius:12px;padding:10px 14px;margin-bottom:9px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
   .plan label input,.plan label select{display:block;width:100%;margin-top:4px;border:0;background:transparent;font:700 14px 'Manrope',sans-serif;color:var(--tinta);outline:none;padding:0}
   .plan .btn{width:100%;margin-top:6px}
+  .plan .cap{background:var(--gris);border-radius:14px;margin-bottom:9px}
+  .plan .cap-f{display:grid;grid-template-columns:1fr 1fr;position:relative}
+  .plan .cap-f label{background:none;border-radius:0;margin:0;padding:10px 14px;min-width:0}
+  .plan .cap-f::after{content:'';position:absolute;left:50%;top:14px;bottom:14px;width:1px;background:rgba(31,42,36,.16)}
+  .plan .cap-f input{font-size:13px}
+  .plan .cap-n{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px 9px 14px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+  .plan .cap-n small{display:block;margin-top:2px;font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:none}
+  .plan .ctr{display:flex;align-items:center;gap:12px}
+  .plan .ctr b{min-width:18px;text-align:center;font:800 16px 'Manrope',sans-serif;color:var(--tinta);letter-spacing:0}
+  .plan .ctr button{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(31,42,36,.25);background:#fff;font:700 18px/1 'Manrope',sans-serif;color:var(--tinta);cursor:pointer;padding:0}
+  .plan .ctr button:disabled{opacity:.35;cursor:default}
   .frase h2{font-size:clamp(32px,3.5vw,50px);line-height:1.08}
   .frase h2 em{font-style:italic;font-weight:300;color:var(--tq2)}
   .frase p{font-size:15px;line-height:1.75;color:var(--suave);max-width:520px;margin:20px 0 26px}
@@ -342,6 +353,20 @@
   .rmod .rwa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:13px 18px;border-radius:99px;background:#25d366;color:#0b2b16;font:800 13px 'Manrope',sans-serif;text-decoration:none;letter-spacing:.04em;text-transform:uppercase}
   .rmod .rwa.suave{background:transparent;border:1px solid rgba(31,42,36,.22);color:var(--tinta)}
   .rmod .rpie{margin:12px 0 0;font-size:11px;line-height:1.5;color:var(--suave);text-align:center}
+  .adx{display:none}
+  @media (max-width:900px){
+    .mapa{height:300px!important}
+    .aviso{padding:8px 12px;font-size:11.5px;line-height:1.45;gap:8px;border-radius:12px}.aviso::before{width:16px;height:16px;font-size:10px;line-height:16px}
+    .aviso-m{margin-top:8px}
+    .adet{position:fixed;left:0;right:0;bottom:0;z-index:250;margin:0;max-height:58vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px 22px;transform:translateY(108%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 -16px 44px rgba(0,0,0,.38);visibility:hidden}
+    .adet.open{transform:none;visibility:visible}
+    .adet::before{content:'';display:block;width:42px;height:4px;border-radius:4px;background:rgba(31,42,36,.22);margin:-6px auto 10px;grid-column:1/-1}
+    .adet .ph2{height:170px}
+    .adet h3{font-size:21px}
+    .adx{display:flex;position:absolute;top:10px;right:12px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:22px;line-height:1;align-items:center;justify-content:center;cursor:pointer;color:var(--tinta);padding:0}
+    .adet .tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:0;padding-bottom:4px}.adet .tabs button{flex:none}
+    body.sheet .wafl{display:none}
+  }
   .wafl{display:none}.mvbtn{display:none}
   @media (max-width:900px){
     .wafl{display:flex;position:fixed;right:16px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
@@ -361,7 +386,7 @@
     .heroimg{min-height:640px;padding:20px 20px 120px;border-radius:0 0 28px 28px}
     nav ul{display:none}
     .chips{display:none!important}
-    .play{right:18px;top:96px;bottom:auto;width:92px;height:92px}
+    .play{right:18px;top:auto;bottom:318px;width:92px;height:92px}
     .play small{bottom:11px;font-size:8px}
     .play svg{width:22px;height:22px}
     .play .ring{inset:-10px}
@@ -432,9 +457,9 @@
         <div class="foto"></div>
         <div class="plan">
           <header><i></i><h3 style="white-space:nowrap">Verano 2027</h3></header>
-          <label>Llegada<input type="date" id="fIn"></label>
-          <label>Salida<input type="date" id="fOut"></label>
-          <label>Huéspedes<select id="fG"></select></label>
+          <div class="cap cap-f"><label>Llegada<input type="date" id="fIn"></label><label>Salida<input type="date" id="fOut"></label></div>
+          <div class="cap cap-n"><span>Adultos</span><div class="ctr"><button type="button" data-k="a" data-d="-1" aria-label="Menos adultos">&minus;</button><b id="nA">2</b><button type="button" data-k="a" data-d="1" aria-label="Más adultos">+</button></div></div>
+          <div class="cap cap-n"><span>Niños<small>menores de 14</small></span><div class="ctr"><button type="button" data-k="n" data-d="-1" aria-label="Menos niños">&minus;</button><b id="nN">0</b><button type="button" data-k="n" data-d="1" aria-label="Más niños">+</button></div></div>
           <button class="btn" id="fBtn">Ver disponibilidad</button>
         </div>
       </div>
@@ -552,13 +577,28 @@
   var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   var hoy=new Date(); hoy.setHours(0,0,0,0);
   var vista=new Date(hoy.getFullYear(),hoy.getMonth(),1), ini=null, fin=null;
-  var sel=$('fG'); for(var g=1;g<=9;g++){var o=document.createElement('option');o.value=g;o.textContent=g+(g===1?' huésped':' huéspedes');if(g===4)o.selected=true;sel.appendChild(o)}
+  var ad=2, ni=0;
+  function grupo(){return ad+ni}
+  function cupo(){var c=cabs().map(function(x){return x.capacidad});return c.length?Math.max.apply(null,c):9}
+  function txtGrupo(){return ad+(ad===1?' adulto':' adultos')+(ni?' · '+ni+(ni===1?' niño':' niños'):'')}
+  function pintaGrupo(){
+    $('nA').textContent=ad; $('nN').textContent=ni;
+    var K=cupo(), btn=document.querySelectorAll('.cap-n .ctr button');
+    [].forEach.call(btn,function(b){var k=b.getAttribute('data-k'),d=+b.getAttribute('data-d');
+      b.disabled=(k==='a'&&d<0&&ad<=1)||(k==='n'&&d<0&&ni<=0)||(d>0&&ad+ni>=K)});
+  }
+  [].forEach.call(document.querySelectorAll('.cap-n .ctr button'),function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-k'),d=+b.getAttribute('data-d');
+    if(k==='a')ad=Math.max(1,ad+d); else ni=Math.max(0,ni+d);
+    if(ad+ni>cupo()){if(k==='a')ad--;else ni--}
+    pintaGrupo(); ini=fin=null; pintar(); resumen();
+  })});
   ['L','M','M','J','V','S','D'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;$('dows').appendChild(e)});
 
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   function suma(s,n){var d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)}
   function cabs(){return (window.VA_DATOS&&VA_DATOS.cabanas&&VA_DATOS.cabanas())||[]}
-  function caben(){var g=+sel.value;return cabs().filter(function(c){return c.capacidad>=g})}
+  function caben(){var g=grupo();return cabs().filter(function(c){return c.capacidad>=g})}
   function libreNoche(c,d){return !c.reservas.some(function(r){return d>=r[0]&&d<r[1]})}
   function nocheOcupada(d){var f=caben();return !f.length||f.every(function(c){return !libreNoche(c,d)})}
   function cabsLibres(a,b){return caben().filter(function(c){for(var d=a;d<b;d=suma(d,1)){if(!libreNoche(c,d))return false}return true})}
@@ -596,35 +636,35 @@
   });
   $('prev').onclick=function(){vista=new Date(vista.getFullYear(),vista.getMonth()-1,1);pintar()};
   $('next').onclick=function(){vista=new Date(vista.getFullYear(),vista.getMonth()+1,1);pintar()};
-  sel.addEventListener('change',function(){ini=fin=null;pintar();resumen()});
 
   function resumen(){
-    var g=+sel.value, rb=$('rBtn');
-    $('rG').textContent=g+(g===1?' huésped':' huéspedes');
+    var g=grupo(), rb=$('rBtn');
+    $('rG').textContent=txtGrupo();
     $('rIn').textContent=ini?fmt(ini):'—'; $('rOut').textContent=fin?fmt(fin):'—';
     if(!(ini&&fin)){$('rN').textContent=$('rC').textContent=$('rT').textContent='—';
       if(!/mínima|rango/.test($('rNota').textContent))$('rNota').textContent=ini?'Ahora elige la fecha de salida.':'Elige entrada y salida en el calendario.';
       rb.style.pointerEvents='none';rb.style.opacity='.45';return}
     var noches=Math.round((new Date(fin)-new Date(ini))/86400000), libres=cabsLibres(ini,fin).length;
     $('rN').textContent=noches; $('rC').textContent=libres;
-    var q=window.VA_DATOS&&VA_DATOS.cotizarLocal?VA_DATOS.cotizarLocal(ini,fin,g,0):null;
+    var q=window.VA_DATOS&&VA_DATOS.cotizarLocal?VA_DATOS.cotizarLocal(ini,fin,ad,ni):null;
     $('rT').textContent=q&&q.ok?clp(q.total):'A consultar';
     $('rNota').textContent=q&&q.ok?'Precio por la cabaña completa. Se paga un anticipo para confirmar.':'Escríbenos y te cotizamos estas fechas.';
-    var msg='Hola, quiero reservar una cabaña en Valle Aventura del '+fmt(ini)+' al '+fmt(fin)+' ('+noches+' noches) para '+g+' personas.';
+    var msg='Hola, quiero reservar una cabaña en Valle Aventura del '+fmt(ini)+' al '+fmt(fin)+' ('+noches+' noches) para '+txtGrupoWa()+'.';
     rb.href='https://wa.me/56982398527?text='+encodeURIComponent(msg); rb.target='_blank'; rb.rel='noopener';
     rb.style.pointerEvents='auto';rb.style.opacity='1';
   }
 
   /* ---- reservar: datos del cliente, pago online o WhatsApp ---- */
+  function txtGrupoWa(){return ad+(ad===1?' adulto':' adultos')+(ni?' y '+ni+(ni===1?' niño':' niños')+' menores de 14':'')}
   function abrirReserva(){
     if(!(ini&&fin))return;
-    var g=+sel.value, noches=Math.round((new Date(fin)-new Date(ini))/86400000);
-    var q=window.VA_DATOS&&VA_DATOS.cotizarLocal?VA_DATOS.cotizarLocal(ini,fin,g,0):null; if(q&&!q.ok)q=null;
+    var g=grupo(), noches=Math.round((new Date(fin)-new Date(ini))/86400000);
+    var q=window.VA_DATOS&&VA_DATOS.cotizarLocal?VA_DATOS.cotizarLocal(ini,fin,ad,ni):null; if(q&&!q.ok)q=null;
     var P=(window.VA_PAGOS&&VA_PAGOS.metodos&&VA_PAGOS.metodos.length)?VA_PAGOS.metodos[0]:null;
     var online=!!(P&&q);
     var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
     var m=document.createElement('div'); m.className='rmod'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
-    var filas='<div><span>Fechas</span><b>'+fmt(ini)+' → '+fmt(fin)+'</b></div><div><span>Noches</span><b>'+noches+'</b></div><div><span>Huéspedes</span><b>'+g+'</b></div>';
+    var filas='<div><span>Fechas</span><b>'+fmt(ini)+' → '+fmt(fin)+'</b></div><div><span>Noches</span><b>'+noches+'</b></div><div><span>Huéspedes</span><b>'+txtGrupo()+'</b></div>';
     if(q){
       filas+='<div><span>Total estadía</span><b>'+clp(q.total)+'</b></div>';
       filas+='<div class="hoy"><span>'+(online?'Anticipo hoy (online)':'Anticipo para reservar (50%)')+'</span><b>'+clp(online?q.aPagar:q.anticipo)+'</b></div>';
@@ -647,7 +687,7 @@
     m.addEventListener('click',function(e){if(e.target===m)cerrar()});
     m.querySelector('.rx').onclick=cerrar;
     function wa(){
-      var l=['Hola, quiero reservar en Valle Aventura.','','Fechas: '+fmt(ini)+' al '+fmt(fin)+' ('+noches+' noches)','Personas: '+g];
+      var l=['Hola, quiero reservar en Valle Aventura.','','Fechas: '+fmt(ini)+' al '+fmt(fin)+' ('+noches+' noches)','Personas: '+txtGrupoWa()];
       if(q){l.push('Total: '+clp(q.total));l.push('Abono para reservar (50%): '+clp(q.anticipo))}
       if($m('rNom').value.trim())l.push('Nombre: '+$m('rNom').value.trim());
       if($m('rFono').value.trim())l.push('Teléfono: '+$m('rFono').value.trim());
@@ -660,7 +700,7 @@
       if(!n||!e||!f){error('Completa tu nombre, email y teléfono antes de pagar.');return}
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){error('Revisa el formato de tu email.');return}
       error(''); var b=$m('rPay'); b.disabled=true; b.querySelector('span').textContent='Abriendo el pago…';
-      P.iniciar({monto:q.aPagar,nombre:n,email:e,fono:f,desde:ini,hasta:fin,adultos:g,ninos:0,personas:g}).catch(function(err){
+      P.iniciar({monto:q.aPagar,nombre:n,email:e,fono:f,desde:ini,hasta:fin,adultos:ad,ninos:ni,personas:g}).catch(function(err){
         b.disabled=false; b.querySelector('span').textContent='Pagar '+clp(q.aPagar);
         error('No pudimos abrir el pago ('+err.message+'). Escríbenos por WhatsApp y lo cerramos por ahí.');
       });
@@ -678,7 +718,8 @@
   var m=iso(hoy);$('fIn').min=m;$('fOut').min=m;
 
   pintar();resumen();
-  if(window.VA_DATOS&&VA_DATOS.cargar)VA_DATOS.cargar().then(function(){pintar();resumen()});
+  pintaGrupo();
+  if(window.VA_DATOS&&VA_DATOS.cargar)VA_DATOS.cargar().then(function(){pintaGrupo();pintar();resumen()});
 })();
 </script>
 <div class="lb" id="lb"><img alt=""><button class="lbx" aria-label="Cerrar">&times;</button><div class="lbt"></div></div>
@@ -767,12 +808,21 @@
     return '<div class="ph2" style="background:'+url(a.bg)+'"><em>'+a.meta+'</em></div><div class="bd"><h3>'+a.nombre+'</h3><p>'+(a.long||a.desc)+'</p><div class="st">'+st+'</div><div class="cta">'+a.cta+'</div></div>';
   }
   var lastCur='casa';
-  function render(){
+  function cerrarHoja(){det.classList.remove('open');document.body.classList.remove('sheet')}
+  function abrirHoja(){
+    if(window.innerWidth>900)return;
+    det.classList.add('open');document.body.classList.add('sheet');
+    var r=mapa.getBoundingClientRect(); window.scrollTo({top:window.pageYOffset+r.top-14,behavior:'smooth'});
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHoja()});
+  function render(tocado){
     var h='';
     if(cur==='casa'){
       h='<div class="tabs">'+A.recinto.map(function(a,i){return '<button data-t="'+i+'" class="'+(i===tab?'on':'')+'">'+a.nombre+'</button>'}).join('')+'</div>'+card(A.recinto[tab]);
     } else h=card(by[cur]);
-    det.innerHTML=h;
+    det.innerHTML='<button class="adx" aria-label="Cerrar">&times;</button>'+h;
+    det.querySelector('.adx').onclick=cerrarHoja;
+    if(tocado===true)abrirHoja();
     [].forEach.call(det.querySelectorAll('.tabs button'),function(b){b.onclick=function(){tab=+b.getAttribute('data-t');render()}});
     [].forEach.call(mapa.querySelectorAll('.pin'),function(p){p.classList.toggle('sel',p.getAttribute('data-id')===cur)});
     if(typeof lines!=='undefined'&&map){ drawLines(cur!==lastCur); lastCur=cur; }
@@ -831,7 +881,7 @@
     var cls='pin'+(p.id==='casa'?' casa':'')+(p.d==='l'?' l':p.d==='b'?' b':'')+(p.t?' tip':'');
     var ic=L.divIcon({className:'vpin',iconSize:[0,0],html:'<button class="'+cls+'" data-id="'+p.id+'" data-s="'+p.s+'"><i>'+(p.n||i)+'</i><span>'+p.l+'</span></button>'});
     var m=L.marker([p.lat,p.lng],{icon:ic,draggable:EDIT,keyboard:false}).addTo(map);
-    m.on('click',function(){cur=p.id;render()});
+    m.on('click',function(){cur=p.id;render(true)});
     m.on('drag',function(){var q=m.getLatLng();p.lat=q.lat;p.lng=q.lng;drawLines()});
   });
   drawLines();

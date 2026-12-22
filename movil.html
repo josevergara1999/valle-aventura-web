@@ -167,10 +167,10 @@
   .gal3d h4{margin:0 0 6px;font:800 11.5px 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
   .gal3d h2{font-size:clamp(28px,3.4vw,44px);margin:0 0 30px}
   .gal3d h2 em{font-style:italic;font-weight:300;color:var(--tq2)}
-  .g3{display:flex;justify-content:center;align-items:center;gap:6px;height:620px;box-sizing:border-box;perspective:1500px;perspective-origin:50% 45%;overflow:hidden;padding:20px 0 170px}
+  .g3{touch-action:pan-y;display:flex;justify-content:center;align-items:center;gap:6px;height:620px;box-sizing:border-box;perspective:1500px;perspective-origin:50% 45%;overflow:hidden;padding:20px 0 170px}
   .sl{position:relative;margin:0;flex:0 0 auto;width:52px;height:var(--h,100%);border-radius:14px;cursor:pointer;
     transform:rotateY(var(--r,0deg));transform-style:preserve-3d;will-change:transform,width,height;backface-visibility:hidden;
-    transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+    transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1)}
   .lb{position:fixed;inset:0;z-index:9999;background:rgba(10,18,14,0);display:flex;align-items:center;justify-content:center;visibility:hidden;transition:background .45s,visibility 0s .45s;cursor:zoom-out}
   .lb.open{background:rgba(10,18,14,.88);visibility:visible;transition:background .45s}
   .lb img{position:fixed;object-fit:cover;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);transition:all .55s cubic-bezier(.2,.8,.2,1)}
@@ -178,7 +178,7 @@
   .lb.open .lbx{opacity:1}
   .lb .lbt{position:fixed;left:0;right:0;bottom:26px;text-align:center;color:#fff;font:600 14px 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .4s .3s}
   .lb.open .lbt{opacity:.9}
-  .sl .ph{position:relative;z-index:1;width:100%;height:100%;border-radius:inherit;overflow:hidden;transition:transform .75s cubic-bezier(.3,.7,.2,1),box-shadow .75s;box-shadow:0 18px 34px -12px rgba(20,30,25,.45)}
+  .sl .ph{position:relative;z-index:1;width:100%;height:100%;border-radius:inherit;overflow:hidden;transition:transform .5s cubic-bezier(.3,.7,.2,1),box-shadow .5s;box-shadow:0 18px 34px -12px rgba(20,30,25,.45)}
   .sl.say .ph{transform:translateY(22px);box-shadow:0 26px 40px -14px rgba(20,30,25,.5)}
   .sl .vt{position:absolute;left:50%;top:100%;z-index:0;writing-mode:vertical-rl;white-space:nowrap;
     font:500 17px 'Raleway',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta);
@@ -388,7 +388,8 @@
   @media (max-width:900px){
     body{padding:0}.wrap{border-radius:0;padding:0;box-shadow:none}
     .heroimg{min-height:640px;padding:20px 20px 120px;border-radius:0 0 28px 28px}
-    nav ul{display:none}
+    nav{gap:10px}nav ul{display:none}
+    nav .btn.sm{white-space:nowrap;padding:11px 15px;font-size:10.5px;letter-spacing:.06em}
     .chips{display:none!important}
     .play{right:18px;top:auto;bottom:318px;width:92px;height:92px}
     .play small{bottom:11px;font-size:8px}
@@ -762,7 +763,7 @@
   }
   lb.addEventListener('click',closeLb);
   document.addEventListener('keydown',function(e){if(e.key==='Escape') closeLb()});
-  var lock=0, idleI=-1, idleT=null, vis=false;
+  var idleI=-1, idleT=null, vis=false;
   function idleStep(){
     if(act>=0||!vis) return;
     var prev=idleI; idleI=(idleI+1)%n;
@@ -774,20 +775,34 @@
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(en){ vis=en[0].isIntersecting; if(vis&&act<0) idleStart(); else idleStop(); },{threshold:.3}).observe(g);
   } else { vis=true; idleStart(); }
-  function hit(x){
-    for(var i=0;i<n;i++){var r=sl[i].getBoundingClientRect(); if(x>=r.left&&x<=r.right) return i;}
-    return -1;
+  /* El piano decide la tira por la POSICION del puntero sobre el arco en reposo,
+     no por la tira que quede debajo en ese instante. Así abrir una tira (que
+     mueve a las demás) no cambia lo que el puntero significa: sin temblor y
+     sin necesidad de pausas. */
+  var geo=null, tT=null;
+  function measure(){
+    var gr=g.getBoundingClientRect(), gap=parseFloat(getComputedStyle(g).columnGap)||0, w=sl[0].offsetWidth, tot=n*w+(n-1)*gap;
+    geo={start:gr.left+(gr.width-tot)/2, step:w+gap, tot:tot};
   }
-  g.addEventListener('mousemove',function(e){
-    var now=Date.now(); if(now<lock) return;
-    if(act>=0){var r=sl[act].getBoundingClientRect(); if(e.clientX>=r.left-2&&e.clientX<=r.right+2) return;}
-    var i=hit(e.clientX); if(i<0||i===act) return;
-    act=i; lock=now+420; g.classList.add('hov'); idleStop(); lay();
-  });
+  function slot(x){
+    if(!geo) return -1;
+    if(x<geo.start-6||x>geo.start+geo.tot+6) return -1;
+    return Math.max(0,Math.min(n-1,Math.floor((x-geo.start)/geo.step)));
+  }
+  function abre(x){
+    var i=slot(x); if(i<0||i===act) return;
+    act=i; g.classList.add('hov'); idleStop(); lay();
+  }
+  function cierra(){ act=-1; g.classList.remove('hov'); lay(); if(vis) idleStart(); }
+  g.addEventListener('pointerenter',function(){ clearTimeout(tT); if(act<0) measure(); });
+  g.addEventListener('pointerdown',function(e){ clearTimeout(tT); if(act<0||!geo) measure(); if(e.pointerType==='touch') abre(e.clientX); });
+  g.addEventListener('pointermove',function(e){ if(!geo) measure(); abre(e.clientX); });
+  g.addEventListener('pointerup',function(e){ if(e.pointerType==='touch'){ clearTimeout(tT); tT=setTimeout(cierra,2600); } });
+  g.addEventListener('pointerleave',function(e){ if(e.pointerType!=='touch') cierra(); });
+  window.addEventListener('resize',function(){ if(act>=0){act=-1;lay()} measure(); });
   sl.forEach(function(el,i){
     el.addEventListener('click',function(){openLb(el)});
   });
-  g.addEventListener('mouseleave',function(){act=-1;lock=0;g.classList.remove('hov');lay(); if(vis) idleStart();});
   lay();
 })();
 </script>

@@ -808,10 +808,9 @@
     return Math.max(0,Math.min(n-1,Math.floor((x-geo.start)/geo.step)));
   }
   var hint=document.getElementById('ghint'), hintVisto=false;
-  try{ if(sessionStorage.getItem('gh')) hintVisto=true }catch(e){}
-  if(hint&&window.matchMedia&&matchMedia('(hover: hover)').matches) document.getElementById('ghT').textContent='Pasa el mouse';
+  if(hint&&window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches) document.getElementById('ghT').textContent='Pasa el mouse';
   function muestraHint(){ if(hintVisto||!hint) return; hint.style.top=(g.offsetTop+g.offsetHeight*.4)+'px'; hint.classList.add('on'); }
-  function ocultaHint(){ if(!hint) return; hintVisto=true; hint.classList.remove('on'); try{sessionStorage.setItem('gh','1')}catch(e){} }
+  function ocultaHint(){ if(!hint) return; hintVisto=true; hint.classList.remove('on'); }
   function abre(x){
     var i=slot(x); if(i<0||i===act) return;
     ocultaHint();

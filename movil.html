@@ -353,26 +353,30 @@
   .rmod .rwa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:13px 18px;border-radius:99px;background:#25d366;color:#0b2b16;font:800 13px 'Manrope',sans-serif;text-decoration:none;letter-spacing:.04em;text-transform:uppercase}
   .rmod .rwa.suave{background:transparent;border:1px solid rgba(31,42,36,.22);color:var(--tinta)}
   .rmod .rpie{margin:12px 0 0;font-size:11px;line-height:1.5;color:var(--suave);text-align:center}
-  .adx{display:none}
+  .adx,.vmas{display:none}
   @media (max-width:900px){
-    .mapa{height:300px!important}
+    .mapa{height:320px!important}
     .aviso{padding:8px 12px;font-size:11.5px;line-height:1.45;gap:8px;border-radius:12px}.aviso::before{width:16px;height:16px;font-size:10px;line-height:16px}
     .aviso-m{margin-top:8px}
-    .adet{position:fixed;left:0;right:0;bottom:0;z-index:250;margin:0;max-height:58vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px 22px;transform:translateY(108%);transition:transform .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 -16px 44px rgba(0,0,0,.38);visibility:hidden}
-    .adet.open{transform:none;visibility:visible}
-    .adet::before{content:'';display:block;width:42px;height:4px;border-radius:4px;background:rgba(31,42,36,.22);margin:-6px auto 10px;grid-column:1/-1}
-    .adet .ph2{height:170px}
-    .adet h3{font-size:21px}
-    .adx{display:flex;position:absolute;top:10px;right:12px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:22px;line-height:1;align-items:center;justify-content:center;cursor:pointer;color:var(--tinta);padding:0}
-    .adet .tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:0;padding-bottom:4px}.adet .tabs button{flex:none}
-    body.sheet .wafl{display:none}
+    .adet{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start;margin-top:10px;padding:12px;border-radius:18px}
+    .adet .tabs{flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:2px}.adet .tabs button{flex:none;padding:7px 12px;font-size:11.5px}
+    .adet .ph2{flex:0 0 88px;width:88px;height:88px;border-radius:14px}
+    .adet .ph2 em{display:none}
+    .adet .bd{flex:1;min-width:0;padding:0;animation:none}
+    .adet h3{font-size:17px;margin:0 0 4px}
+    .adet p{margin:0 0 8px;font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    .adet.more p{-webkit-line-clamp:unset;overflow:visible}
+    .adet .st{gap:6px;margin-bottom:6px}.adet .st div{padding:5px 9px;border-radius:10px}.adet .st small{font-size:8.5px}.adet .st b{font-size:12px}
+    .adet .cta{font-size:11.5px}
+    .adet .vmas{display:inline-block;margin:0 0 6px;padding:0;border:0;background:none;font:800 11.5px 'Manrope',sans-serif;color:var(--tq2);letter-spacing:.04em;cursor:pointer}
+    .adet:not(.more) .st,.adet:not(.more) .cta{display:none}
   }
   .wafl{display:none}.mvbtn{display:none}
   @media (max-width:900px){
     .wafl{display:flex;position:fixed;right:16px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
     .mvbtn{display:block;position:absolute;top:10px;right:10px;z-index:1000;border:0;border-radius:99px;padding:9px 14px;background:#fff;color:#1d2b25;font:800 11px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.35)}
     .mvbtn.on{background:#19b3a6;color:#fff}
-    .mapa{height:420px!important}
+    .mapa{height:320px!important}
   }
   @media (max-width:520px){
     .year{padding:20px 14px 18px}
@@ -522,9 +526,10 @@
     </div>
     <div class="actwrap">
       <div class="mapa" id="mapa"></div>
-      <p class="aviso aviso-m"><span><b>Información estimativa.</b> Las ubicaciones, horarios y precios son referenciales. Confirma los datos y fechas exactas con cada operador.</span></p>
+      
       <aside class="adet" id="adet"></aside>
     </div>
+      <p class="aviso aviso-m"><span><b>Información estimativa.</b> Las ubicaciones, horarios y precios son referenciales. Confirma los datos y fechas exactas con cada operador.</span></p>
   </section>
 
   <a class="wafl" href="https://wa.me/56982398527?text=Hola%2C%20quiero%20consultar%20por%20una%20caba%C3%B1a%20en%20Valle%20Aventura" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b2b16" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1.1-4.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5-2-1-1 .5c-.8-.5-1.5-1.2-2-2l.5-1-1-2z"/></svg></a>
@@ -808,21 +813,14 @@
     return '<div class="ph2" style="background:'+url(a.bg)+'"><em>'+a.meta+'</em></div><div class="bd"><h3>'+a.nombre+'</h3><p>'+(a.long||a.desc)+'</p><div class="st">'+st+'</div><div class="cta">'+a.cta+'</div></div>';
   }
   var lastCur='casa';
-  function cerrarHoja(){det.classList.remove('open');document.body.classList.remove('sheet')}
-  function abrirHoja(){
-    if(window.innerWidth>900)return;
-    det.classList.add('open');document.body.classList.add('sheet');
-    var r=mapa.getBoundingClientRect(); window.scrollTo({top:window.pageYOffset+r.top-14,behavior:'smooth'});
-  }
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrarHoja()});
+  function toggleMas(){det.classList.toggle('more');var b=det.querySelector('.vmas');if(b)b.textContent=det.classList.contains('more')?'Ver menos':'Ver más'}
   function render(tocado){
     var h='';
     if(cur==='casa'){
       h='<div class="tabs">'+A.recinto.map(function(a,i){return '<button data-t="'+i+'" class="'+(i===tab?'on':'')+'">'+a.nombre+'</button>'}).join('')+'</div>'+card(A.recinto[tab]);
     } else h=card(by[cur]);
-    det.innerHTML='<button class="adx" aria-label="Cerrar">&times;</button>'+h;
-    det.querySelector('.adx').onclick=cerrarHoja;
-    if(tocado===true)abrirHoja();
+    det.innerHTML=h;
+    var bd=det.querySelector('.bd'); if(bd){var vm=document.createElement('button');vm.type='button';vm.className='vmas';vm.textContent=det.classList.contains('more')?'Ver menos':'Ver más';vm.onclick=toggleMas;var pp=bd.querySelector('p');pp.parentNode.insertBefore(vm,pp.nextSibling)}
     [].forEach.call(det.querySelectorAll('.tabs button'),function(b){b.onclick=function(){tab=+b.getAttribute('data-t');render()}});
     [].forEach.call(mapa.querySelectorAll('.pin'),function(p){p.classList.toggle('sel',p.getAttribute('data-id')===cur)});
     if(typeof lines!=='undefined'&&map){ drawLines(cur!==lastCur); lastCur=cur; }
@@ -881,7 +879,7 @@
     var cls='pin'+(p.id==='casa'?' casa':'')+(p.d==='l'?' l':p.d==='b'?' b':'')+(p.t?' tip':'');
     var ic=L.divIcon({className:'vpin',iconSize:[0,0],html:'<button class="'+cls+'" data-id="'+p.id+'" data-s="'+p.s+'"><i>'+(p.n||i)+'</i><span>'+p.l+'</span></button>'});
     var m=L.marker([p.lat,p.lng],{icon:ic,draggable:EDIT,keyboard:false}).addTo(map);
-    m.on('click',function(){cur=p.id;render(true)});
+    m.on('click',function(){det.classList.remove('more');cur=p.id;render()});
     m.on('drag',function(){var q=m.getLatLng();p.lat=q.lat;p.lng=q.lng;drawLines()});
   });
   drawLines();

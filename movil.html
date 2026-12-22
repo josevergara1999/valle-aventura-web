@@ -820,13 +820,17 @@
   function cierra(){ clearTimeout(dwellT); act=-1; g.classList.remove('hov'); lift(-1); lay(); if(vis) idleStart(); }
   /* Mouse: al barrer SOLO se levanta la tecla bajo el puntero (nada se desplaza);
      la tira se abre cuando el puntero se detiene un instante sobre ella. */
-  var hot=-1, dwellT=null;
+  var hot=-1, dwellT=null, paso=0;
   function lift(i){ sl.forEach(function(e){e.classList.remove('say')}); hot=i; if(i>=0) sl[i].classList.add('say'); }
   function mouseMove(x){
     if(idleT) idleStop();
     if(act>=0){
       var r=sl[act].getBoundingClientRect();
+      if(Date.now()<paso) return;                       /* la tira vecina aun se esta moviendo */
       if(x>=r.left-4&&x<=r.right+4) return;
+      /* sali por un costado: paso a la vecina de 1 en 1 (sin saltar fotos) */
+      var d=x>r.right+4?x-r.right:r.left-x, n=x>r.right?act+1:act-1;
+      if(d<=44&&n>=0&&n<sl.length){ act=n; paso=Date.now()+320; lift(-1); lay(); return; }
       act=-1; g.classList.remove('hov'); lay();
     }
     var i=slot(x);
